@@ -1,0 +1,15 @@
+catboost==1.2.10
+xgboost==3.4.1
+scikit-learn>=1.8
+numpy>=2.4
+scipy
+pandas
+lightgbm
+flask>=3.1
+tldextract
+dnspython
+requests
+rapidfuzz
+matplotlib
+# optional, for the character-CNN baseline:
+# torch>=2.15

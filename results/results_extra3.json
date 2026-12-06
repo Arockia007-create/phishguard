@@ -1,0 +1,1123 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "runs": {
+  "42": {
+   "global_importance": {
+    "url_len": 0.07589750837907229,
+    "host_len": 0.6291512964717653,
+    "path_len": 0.10174109701961082,
+    "query_len": 0.030955319959797695,
+    "n_dots_host": 0.4705648607075606,
+    "n_hyphens_host": 0.40351041351077127,
+    "n_digits_host": 0.35971857529988455,
+    "n_digits_url": 0.056997188273207246,
+    "n_subdomains": 0.43025140594838807,
+    "n_at": 0.003012696907460349,
+    "n_slashes": 0.06947012788215519,
+    "n_qmarks": 0.004739023336374874,
+    "n_equals": 0.01392605861247461,
+    "n_amps": 0.023967036632088056,
+    "n_percent": 0.0014072349061305294,
+    "n_underscores": 0.012982917447820267,
+    "has_ip": 0.0014065505351574734,
+    "has_port": 0.0014858000978065504,
+    "double_slash_path": 1.988755785229596e-05,
+    "punycode": 1.0476342101323768e-05,
+    "tld_abused": 0.41417613215250904,
+    "tld_len": 0.5640389978446873,
+    "shortener": 0.0,
+    "hosting_platform": 0.024345499654019012,
+    "host_entropy": 0.2803096581431466,
+    "path_entropy": 0.1219310204835031,
+    "digit_ratio": 0.08234701134597311,
+    "special_ratio": 0.13833395008853694,
+    "kw_host": 0.08340152097151177,
+    "kw_path": 0.018137407483199818,
+    "longest_host_token": 0.10838810012753414,
+    "avg_host_token": 0.3728393153024808,
+    "n_path_segments": 0.05596051328731219,
+    "path_script_ext": 0.016327304390721352,
+    "path_risky_ext": 0.0001757973870082804,
+    "typo_is_brand": 0.0018347234741591272,
+    "typo_min_dist": 0.19641521206140566,
+    "typo_max_sim": 0.06965268007304158,
+    "brand_in_label": 0.006485480121581729,
+    "brand_in_sub": 0.061919332379285194,
+    "brand_in_path": 0.01844546602425509,
+    "homoglyph_hit": 3.0080411100737894e-05,
+    "same_label_other_tld": 0.01321683606832838
+   },
+   "group_share": {
+    "Length and counts": 0.4228636505865685,
+    "Host structure": 0.26886411070451294,
+    "Randomness and ratios": 0.11665357597071616,
+    "Keywords and tokens": 0.10913375551194346,
+    "Path and file type": 0.01357014956852782,
+    "Typo-squatting and brand": 0.06891475765773096
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.8084999999999999,
+    "top3_identical_share": 0.4715,
+    "spearman_mean": 0.8063207682030364,
+    "top3_sign_agreement": 0.9995
+   },
+   "offline": {
+    "auc_model": 0.9088027006628043,
+    "auc_R": 0.9077688410641132,
+    "ap_model": 0.9254843260312791,
+    "ap_R": 0.9224192990769162,
+    "model_at_60": {
+     "recall": 0.7410454985479187,
+     "fpr": 0.08162243365047571
+    },
+    "R_at_60": {
+     "recall": 0.7405614714424008,
+     "fpr": 0.08462694041061593
+    },
+    "model_at_30": {
+     "recall": 0.8983543078412392,
+     "fpr": 0.29794692038057086
+    },
+    "R_at_30": {
+     "recall": 0.8959341723136496,
+     "fpr": 0.29794692038057086
+    },
+    "evidence_share_phish": 0.16408518877057116,
+    "evidence_share_legit": 0.04256384576865298,
+    "trusted_share_legit": 0.0035052578868302454,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1617,
+      "phish": 0.13296227581941866
+     },
+     {
+      "band": "Medium",
+      "n": 747,
+      "phish": 0.42971887550200805
+     },
+     {
+      "band": "High",
+      "n": 401,
+      "phish": 0.7082294264339152
+     },
+     {
+      "band": "Critical",
+      "n": 1298,
+      "phish": 0.9599383667180277
+     }
+    ]
+   }
+  },
+  "43": {
+   "global_importance": {
+    "url_len": 0.06822963471947377,
+    "host_len": 0.5097602425998475,
+    "path_len": 0.07541449037729814,
+    "query_len": 0.023087728515614386,
+    "n_dots_host": 0.429391312738188,
+    "n_hyphens_host": 0.47627381429003557,
+    "n_digits_host": 0.30338694534728633,
+    "n_digits_url": 0.059481885354886896,
+    "n_subdomains": 0.46469600208011574,
+    "n_at": 0.00330446981165548,
+    "n_slashes": 0.11571480140681512,
+    "n_qmarks": 0.004472014881778199,
+    "n_equals": 0.024389832664426722,
+    "n_amps": 0.03289772599789514,
+    "n_percent": 0.007253144567035772,
+    "n_underscores": 0.012234638498053502,
+    "has_ip": 0.00043962072231806815,
+    "has_port": 0.000349274823762727,
+    "double_slash_path": 0.0,
+    "punycode": 0.0,
+    "tld_abused": 0.4597851992392834,
+    "tld_len": 0.5536035377393844,
+    "shortener": 0.0002631521920705176,
+    "hosting_platform": 0.02416231126424466,
+    "host_entropy": 0.25883062414694,
+    "path_entropy": 0.07814413134230136,
+    "digit_ratio": 0.10420285305843183,
+    "special_ratio": 0.13441299945224613,
+    "kw_host": 0.095360524948289,
+    "kw_path": 0.015576846898189023,
+    "longest_host_token": 0.14745945928957963,
+    "avg_host_token": 0.369670753980588,
+    "n_path_segments": 0.07210821753396549,
+    "path_script_ext": 0.02686589574590678,
+    "path_risky_ext": 0.00013302611550290185,
+    "typo_is_brand": 0.001364657386813513,
+    "typo_min_dist": 0.18638244829734635,
+    "typo_max_sim": 0.10302928295452815,
+    "brand_in_label": 0.002833099280496002,
+    "brand_in_sub": 0.06174764776133679,
+    "brand_in_path": 0.020490810342322904,
+    "homoglyph_hit": 8.966908338616594e-05,
+    "same_label_other_tld": 0.016094896505537932
+   },
+   "group_share": {
+    "Length and counts": 0.40148535531690177,
+    "Host structure": 0.2813381025635255,
+    "Randomness and ratios": 0.10772012683100342,
+    "Keywords and tokens": 0.11754104216936179,
+    "Path and file type": 0.018547616095795024,
+    "Typo-squatting and brand": 0.07336775702341267
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7238333333333332,
+    "top3_identical_share": 0.286,
+    "spearman_mean": 0.8054420305218275,
+    "top3_sign_agreement": 0.999
+   },
+   "offline": {
+    "auc_model": 0.8995088540179734,
+    "auc_R": 0.8989582096415191,
+    "ap_model": 0.9181470625687471,
+    "ap_R": 0.9158073017454343,
+    "model_at_60": {
+     "recall": 0.7171514543630892,
+     "fpr": 0.08614609571788413
+    },
+    "R_at_60": {
+     "recall": 0.7191574724172518,
+     "fpr": 0.0871536523929471
+    },
+    "model_at_30": {
+     "recall": 0.8771313941825476,
+     "fpr": 0.31435768261964736
+    },
+    "R_at_30": {
+     "recall": 0.8756268806419257,
+     "fpr": 0.3163727959697733
+    },
+    "evidence_share_phish": 0.15446339017051153,
+    "evidence_share_legit": 0.04534005037783375,
+    "trusted_share_legit": 0.003526448362720403,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1605,
+      "phish": 0.1545171339563863
+     },
+     {
+      "band": "Medium",
+      "n": 767,
+      "phish": 0.4067796610169492
+     },
+     {
+      "band": "High",
+      "n": 394,
+      "phish": 0.6548223350253807
+     },
+     {
+      "band": "Critical",
+      "n": 1213,
+      "phish": 0.9694971145919209
+     }
+    ]
+   }
+  },
+  "44": {
+   "global_importance": {
+    "url_len": 0.0634168281589144,
+    "host_len": 0.44204070966432785,
+    "path_len": 0.08476659192000835,
+    "query_len": 0.031050070855922776,
+    "n_dots_host": 0.43193872803141115,
+    "n_hyphens_host": 0.4709398950349751,
+    "n_digits_host": 0.3244744426653118,
+    "n_digits_url": 0.05818229071282641,
+    "n_subdomains": 0.4492946535489157,
+    "n_at": 0.0014448719815763147,
+    "n_slashes": 0.11786924087942578,
+    "n_qmarks": 0.00635187978469802,
+    "n_equals": 0.00860676890869927,
+    "n_amps": 0.028148747656735397,
+    "n_percent": 0.001304212628802771,
+    "n_underscores": 0.008429270510227686,
+    "has_ip": 0.0030498076024431608,
+    "has_port": 0.0011761598550422438,
+    "double_slash_path": 5.606384144882452e-05,
+    "punycode": 0.0,
+    "tld_abused": 0.42036578224940857,
+    "tld_len": 0.5342636158957768,
+    "shortener": 0.0,
+    "hosting_platform": 0.03282893735648209,
+    "host_entropy": 0.2600854359380658,
+    "path_entropy": 0.11517157465565545,
+    "digit_ratio": 0.08716790942525227,
+    "special_ratio": 0.14903226193821786,
+    "kw_host": 0.09587486823290275,
+    "kw_path": 0.0159990256280491,
+    "longest_host_token": 0.11099619661501212,
+    "avg_host_token": 0.4527509730818528,
+    "n_path_segments": 0.047916405698217535,
+    "path_script_ext": 0.022911720437331775,
+    "path_risky_ext": 0.0001580236009174647,
+    "typo_is_brand": 0.0011308045702394978,
+    "typo_min_dist": 0.16639909749142462,
+    "typo_max_sim": 0.09494343228222554,
+    "brand_in_label": 0.00215741524178924,
+    "brand_in_sub": 0.037413418906681636,
+    "brand_in_path": 0.022005295751535814,
+    "homoglyph_hit": 3.244189241193262e-05,
+    "same_label_other_tld": 0.012214490093817712
+   },
+   "group_share": {
+    "Length and counts": 0.3987105741090166,
+    "Host structure": 0.27634817248602034,
+    "Randomness and ratios": 0.11726408218812577,
+    "Keywords and tokens": 0.12956930797914717,
+    "Path and file type": 0.013613587251148553,
+    "Typo-squatting and brand": 0.06449427598654146
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7795,
+    "top3_identical_share": 0.419,
+    "spearman_mean": 0.8004407548591548,
+    "top3_sign_agreement": 0.999
+   },
+   "offline": {
+    "auc_model": 0.8985271054725903,
+    "auc_R": 0.89729640173681,
+    "ap_model": 0.9158668570181858,
+    "ap_R": 0.9109881593322431,
+    "model_at_60": {
+     "recall": 0.7005758157389635,
+     "fpr": 0.09298780487804878
+    },
+    "R_at_60": {
+     "recall": 0.7029750479846449,
+     "fpr": 0.09603658536585366
+    },
+    "model_at_30": {
+     "recall": 0.8824376199616123,
+     "fpr": 0.2997967479674797
+    },
+    "R_at_30": {
+     "recall": 0.8819577735124761,
+     "fpr": 0.2992886178861789
+    },
+    "evidence_share_phish": 0.1261996161228407,
+    "evidence_share_legit": 0.04522357723577236,
+    "trusted_share_legit": 0.008130081300813009,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1625,
+      "phish": 0.1513846153846154
+     },
+     {
+      "band": "Medium",
+      "n": 773,
+      "phish": 0.48253557567917205
+     },
+     {
+      "band": "High",
+      "n": 424,
+      "phish": 0.6957547169811321
+     },
+     {
+      "band": "Critical",
+      "n": 1230,
+      "phish": 0.9512195121951219
+     }
+    ]
+   }
+  },
+  "45": {
+   "global_importance": {
+    "url_len": 0.06674286331068661,
+    "host_len": 0.6186628833619727,
+    "path_len": 0.09506356442242403,
+    "query_len": 0.031129431248205726,
+    "n_dots_host": 0.4301713053024343,
+    "n_hyphens_host": 0.4467776531682346,
+    "n_digits_host": 0.2956735397098186,
+    "n_digits_url": 0.10131902778347074,
+    "n_subdomains": 0.4161361028238031,
+    "n_at": 0.006288325756417706,
+    "n_slashes": 0.11955870607689614,
+    "n_qmarks": 0.00297260322540801,
+    "n_equals": 0.018704407269842963,
+    "n_amps": 0.019203909612972598,
+    "n_percent": 0.00244589381081456,
+    "n_underscores": 0.012195578522274025,
+    "has_ip": 0.0027339521621420945,
+    "has_port": 0.0004908979485943583,
+    "double_slash_path": 0.0,
+    "punycode": 0.0,
+    "tld_abused": 0.43557393802818223,
+    "tld_len": 0.5295508152458136,
+    "shortener": 0.0001219787764843356,
+    "hosting_platform": 0.02855871282493086,
+    "host_entropy": 0.21070385889996399,
+    "path_entropy": 0.09631907224901434,
+    "digit_ratio": 0.08972557551467009,
+    "special_ratio": 0.1719596442548584,
+    "kw_host": 0.10195533557243162,
+    "kw_path": 0.010777808482653261,
+    "longest_host_token": 0.12366253647724157,
+    "avg_host_token": 0.435121258724748,
+    "n_path_segments": 0.05397324401683898,
+    "path_script_ext": 0.023548490427502962,
+    "path_risky_ext": 0.0011110590788108053,
+    "typo_is_brand": 0.004183716022088925,
+    "typo_min_dist": 0.244162731657963,
+    "typo_max_sim": 0.08437338260012131,
+    "brand_in_label": 0.008285747472509562,
+    "brand_in_sub": 0.0687800981055474,
+    "brand_in_path": 0.022274808905201643,
+    "homoglyph_hit": 2.9334923637536568e-06,
+    "same_label_other_tld": 0.015704361596208416
+   },
+   "group_share": {
+    "Length and counts": 0.4161986088077954,
+    "Host structure": 0.25945360360277464,
+    "Randomness and ratios": 0.10441330856914478,
+    "Keywords and tokens": 0.12328872950882633,
+    "Path and file type": 0.014436772394639539,
+    "Typo-squatting and brand": 0.08220897711681938
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7751666666666666,
+    "top3_identical_share": 0.386,
+    "spearman_mean": 0.8284120470629941,
+    "top3_sign_agreement": 0.9991666666666666
+   },
+   "offline": {
+    "auc_model": 0.9044103416894936,
+    "auc_R": 0.9020961900820558,
+    "ap_model": 0.9169867069050575,
+    "ap_R": 0.9118594685101147,
+    "model_at_60": {
+     "recall": 0.6855123674911661,
+     "fpr": 0.07607607607607608
+    },
+    "R_at_60": {
+     "recall": 0.6880363452801616,
+     "fpr": 0.07557557557557558
+    },
+    "model_at_30": {
+     "recall": 0.8803634528016153,
+     "fpr": 0.27677677677677676
+    },
+    "R_at_30": {
+     "recall": 0.8748107016658253,
+     "fpr": 0.2752752752752753
+    },
+    "evidence_share_phish": 0.1453811206461383,
+    "evidence_share_legit": 0.036036036036036036,
+    "trusted_share_legit": 0.0035035035035035035,
+    "trusted_share_phish": 0.004038364462392731,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1696,
+      "phish": 0.14622641509433962
+     },
+     {
+      "band": "Medium",
+      "n": 769,
+      "phish": 0.4811443433029909
+     },
+     {
+      "band": "High",
+      "n": 374,
+      "phish": 0.713903743315508
+     },
+     {
+      "band": "Critical",
+      "n": 1140,
+      "phish": 0.9614035087719298
+     }
+    ]
+   }
+  },
+  "46": {
+   "global_importance": {
+    "url_len": 0.04144847668581064,
+    "host_len": 0.5746303028753461,
+    "path_len": 0.07642698395119721,
+    "query_len": 0.019138890879870724,
+    "n_dots_host": 0.3888497330170194,
+    "n_hyphens_host": 0.3900745670374519,
+    "n_digits_host": 0.30707639992509084,
+    "n_digits_url": 0.05800331209214902,
+    "n_subdomains": 0.38901811361646726,
+    "n_at": 0.005320841556474915,
+    "n_slashes": 0.09129673834265786,
+    "n_qmarks": 0.009584717631057822,
+    "n_equals": 0.011648842119389866,
+    "n_amps": 0.019234420584370457,
+    "n_percent": 0.008851236367349143,
+    "n_underscores": 0.005402041271510274,
+    "has_ip": 0.0022863677899218685,
+    "has_port": 0.0012552677117138153,
+    "double_slash_path": 6.270363314494463e-05,
+    "punycode": 0.0,
+    "tld_abused": 0.4244607082980477,
+    "tld_len": 0.519651107310781,
+    "shortener": 0.0,
+    "hosting_platform": 0.03639537118591547,
+    "host_entropy": 0.2501895161661776,
+    "path_entropy": 0.12210380656779582,
+    "digit_ratio": 0.06260580721273631,
+    "special_ratio": 0.14203361427158384,
+    "kw_host": 0.06945285870575897,
+    "kw_path": 0.036188426526147205,
+    "longest_host_token": 0.08096612424055846,
+    "avg_host_token": 0.3679287387023908,
+    "n_path_segments": 0.04517043235428991,
+    "path_script_ext": 0.032107764439068605,
+    "path_risky_ext": 0.0016965610490528695,
+    "typo_is_brand": 0.0011224121889112477,
+    "typo_min_dist": 0.16810561200709867,
+    "typo_max_sim": 0.07167815059312828,
+    "brand_in_label": 0.0037595556203372515,
+    "brand_in_sub": 0.03942008745922058,
+    "brand_in_path": 0.03098277957814377,
+    "homoglyph_hit": 6.46622216756953e-06,
+    "same_label_other_tld": 0.013039819394835441
+   },
+   "group_share": {
+    "Length and counts": 0.40804686864812956,
+    "Host structure": 0.2791537856993781,
+    "Randomness and ratios": 0.11729432515640316,
+    "Keywords and tokens": 0.11274094584999014,
+    "Path and file type": 0.016056101891160916,
+    "Typo-squatting and brand": 0.06670797275493805
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7834999999999999,
+    "top3_identical_share": 0.4,
+    "spearman_mean": 0.773378455278318,
+    "top3_sign_agreement": 0.9985
+   },
+   "offline": {
+    "auc_model": 0.9126730357377872,
+    "auc_R": 0.9106131576953296,
+    "ap_model": 0.9260498302889166,
+    "ap_R": 0.9202844234609321,
+    "model_at_60": {
+     "recall": 0.730883813306852,
+     "fpr": 0.08082329317269077
+    },
+    "R_at_60": {
+     "recall": 0.7348560079443893,
+     "fpr": 0.0818273092369478
+    },
+    "model_at_30": {
+     "recall": 0.9011916583912611,
+     "fpr": 0.30220883534136544
+    },
+    "R_at_30": {
+     "recall": 0.900695134061569,
+     "fpr": 0.3032128514056225
+    },
+    "evidence_share_phish": 0.15988083416087387,
+    "evidence_share_legit": 0.04568273092369478,
+    "trusted_share_legit": 0.005522088353413655,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1588,
+      "phish": 0.12594458438287154
+     },
+     {
+      "band": "Medium",
+      "n": 775,
+      "phish": 0.4309677419354839
+     },
+     {
+      "band": "High",
+      "n": 426,
+      "phish": 0.7276995305164319
+     },
+     {
+      "band": "Critical",
+      "n": 1217,
+      "phish": 0.961380443714051
+     }
+    ]
+   }
+  },
+  "47": {
+   "global_importance": {
+    "url_len": 0.07647433959332031,
+    "host_len": 0.5662227296756421,
+    "path_len": 0.05101857235455619,
+    "query_len": 0.02027494096833174,
+    "n_dots_host": 0.44151283454185986,
+    "n_hyphens_host": 0.4811886382181697,
+    "n_digits_host": 0.32437370779247243,
+    "n_digits_url": 0.06663885149607618,
+    "n_subdomains": 0.4074802039532657,
+    "n_at": 0.010182045059458612,
+    "n_slashes": 0.07559420704466525,
+    "n_qmarks": 0.004464247743554063,
+    "n_equals": 0.010241153032925762,
+    "n_amps": 0.015776815389518827,
+    "n_percent": 0.00848319845650955,
+    "n_underscores": 0.006682093342505656,
+    "has_ip": 0.005203985651429701,
+    "has_port": 6.121745611771183e-05,
+    "double_slash_path": 0.0002675357930450797,
+    "punycode": 0.0,
+    "tld_abused": 0.42869327712777944,
+    "tld_len": 0.52443275420475,
+    "shortener": 0.0,
+    "hosting_platform": 0.013571590699973478,
+    "host_entropy": 0.25747337647688845,
+    "path_entropy": 0.07148103617757545,
+    "digit_ratio": 0.044950440688472176,
+    "special_ratio": 0.11556454891999941,
+    "kw_host": 0.09389218118897594,
+    "kw_path": 0.02157492315846412,
+    "longest_host_token": 0.10753483738110484,
+    "avg_host_token": 0.3990109550849671,
+    "n_path_segments": 0.07034043563046341,
+    "path_script_ext": 0.025415304404664288,
+    "path_risky_ext": 0.0015299363545853983,
+    "typo_is_brand": 0.003944409913252168,
+    "typo_min_dist": 0.23266743667314987,
+    "typo_max_sim": 0.08523721961106812,
+    "brand_in_label": 0.0013047653920074628,
+    "brand_in_sub": 0.058272333966448236,
+    "brand_in_path": 0.014022676764256208,
+    "homoglyph_hit": 2.584294516939841e-05,
+    "same_label_other_tld": 0.012673589129200014
+   },
+   "group_share": {
+    "Length and counts": 0.41883212665304775,
+    "Host structure": 0.26755402039147136,
+    "Randomness and ratios": 0.09493650964341467,
+    "Keywords and tokens": 0.12064438165828921,
+    "Path and file type": 0.018869335880931527,
+    "Typo-squatting and brand": 0.0791636257728455
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7714999999999999,
+    "top3_identical_share": 0.3675,
+    "spearman_mean": 0.8304557246213689,
+    "top3_sign_agreement": 0.9986666666666666
+   },
+   "offline": {
+    "auc_model": 0.9069522523773371,
+    "auc_R": 0.9060127155654158,
+    "ap_model": 0.9222374850868655,
+    "ap_R": 0.9181883280048028,
+    "model_at_60": {
+     "recall": 0.6965959546127282,
+     "fpr": 0.06736526946107785
+    },
+    "R_at_60": {
+     "recall": 0.7005426739023187,
+     "fpr": 0.0688622754491018
+    },
+    "model_at_30": {
+     "recall": 0.8801184015786877,
+     "fpr": 0.2749500998003992
+    },
+    "R_at_30": {
+     "recall": 0.8796250616674889,
+     "fpr": 0.2754491017964072
+    },
+    "evidence_share_phish": 0.14948199309324126,
+    "evidence_share_legit": 0.05039920159680639,
+    "trusted_share_legit": 0.005988023952095809,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1696,
+      "phish": 0.14386792452830188
+     },
+     {
+      "band": "Medium",
+      "n": 777,
+      "phish": 0.4671814671814672
+     },
+     {
+      "band": "High",
+      "n": 379,
+      "phish": 0.7282321899736148
+     },
+     {
+      "band": "Critical",
+      "n": 1179,
+      "phish": 0.9703138252756573
+     }
+    ]
+   }
+  },
+  "48": {
+   "global_importance": {
+    "url_len": 0.06443075490401443,
+    "host_len": 0.5719058649951025,
+    "path_len": 0.07838624009599784,
+    "query_len": 0.02175846165013261,
+    "n_dots_host": 0.4306092961115632,
+    "n_hyphens_host": 0.4323916296741607,
+    "n_digits_host": 0.2907789772350917,
+    "n_digits_url": 0.08688618258488578,
+    "n_subdomains": 0.3876640502429227,
+    "n_at": 0.005823564936267244,
+    "n_slashes": 0.09225628571270755,
+    "n_qmarks": 0.004009342314315531,
+    "n_equals": 0.009603335776617188,
+    "n_amps": 0.01110127356063265,
+    "n_percent": 0.005789474771460317,
+    "n_underscores": 0.009059271332615675,
+    "has_ip": 0.004417061805725098,
+    "has_port": 0.0031429624384630623,
+    "double_slash_path": 0.00013889360534241862,
+    "punycode": 0.0,
+    "tld_abused": 0.4085851564068158,
+    "tld_len": 0.4965367758135457,
+    "shortener": 1.41349860550086e-05,
+    "hosting_platform": 0.027705127674390796,
+    "host_entropy": 0.22006808448075393,
+    "path_entropy": 0.10184935833728527,
+    "digit_ratio": 0.07115583729484036,
+    "special_ratio": 0.19107646336286987,
+    "kw_host": 0.09675046973894563,
+    "kw_path": 0.012771227452303701,
+    "longest_host_token": 0.13882574197013392,
+    "avg_host_token": 0.3766810752022143,
+    "n_path_segments": 0.06605965286124121,
+    "path_script_ext": 0.026048923193769682,
+    "path_risky_ext": 0.0007788577989701004,
+    "typo_is_brand": 0.0004115912968009721,
+    "typo_min_dist": 0.2082410928392764,
+    "typo_max_sim": 0.09392963809030094,
+    "brand_in_label": 0.002181849120957028,
+    "brand_in_sub": 0.05228512781204761,
+    "brand_in_path": 0.013454053378185052,
+    "homoglyph_hit": 1.36564306842488e-05,
+    "same_label_other_tld": 0.017361161385766485
+   },
+   "group_share": {
+    "Length and counts": 0.4120308597576906,
+    "Host structure": 0.25873394036079306,
+    "Randomness and ratios": 0.11380416940062041,
+    "Keywords and tokens": 0.12176817968902506,
+    "Path and file type": 0.0180963483688429,
+    "Typo-squatting and brand": 0.07556650242302806
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7573333333333333,
+    "top3_identical_share": 0.353,
+    "spearman_mean": 0.8112965306108372,
+    "top3_sign_agreement": 0.9986666666666666
+   },
+   "offline": {
+    "auc_model": 0.8999287257212668,
+    "auc_R": 0.8995151957358697,
+    "ap_model": 0.9159224797052196,
+    "ap_R": 0.9138249616220555,
+    "model_at_60": {
+     "recall": 0.6972249752229931,
+     "fpr": 0.07673019057171515
+    },
+    "R_at_60": {
+     "recall": 0.6972249752229931,
+     "fpr": 0.07973921765295888
+    },
+    "model_at_30": {
+     "recall": 0.8731417244796829,
+     "fpr": 0.28284854563691075
+    },
+    "R_at_30": {
+     "recall": 0.8716551040634292,
+     "fpr": 0.2843530591775326
+    },
+    "evidence_share_phish": 0.1313181367690783,
+    "evidence_share_legit": 0.03861584754262788,
+    "trusted_share_legit": 0.004012036108324975,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1686,
+      "phish": 0.15361803084223014
+     },
+     {
+      "band": "Medium",
+      "n": 760,
+      "phish": 0.4631578947368421
+     },
+     {
+      "band": "High",
+      "n": 378,
+      "phish": 0.7063492063492064
+     },
+     {
+      "band": "Critical",
+      "n": 1188,
+      "phish": 0.9595959595959596
+     }
+    ]
+   }
+  },
+  "49": {
+   "global_importance": {
+    "url_len": 0.048997655192739076,
+    "host_len": 0.5143379469118526,
+    "path_len": 0.06364350424423332,
+    "query_len": 0.014365583796362465,
+    "n_dots_host": 0.4086372264558581,
+    "n_hyphens_host": 0.42843501914165605,
+    "n_digits_host": 0.2754206394938459,
+    "n_digits_url": 0.047508763301798373,
+    "n_subdomains": 0.4114954349570321,
+    "n_at": 0.0033292072679693,
+    "n_slashes": 0.08014904894775246,
+    "n_qmarks": 0.003597165945385265,
+    "n_equals": 0.025480479861902088,
+    "n_amps": 0.010100781900547771,
+    "n_percent": 0.01015184006454884,
+    "n_underscores": 0.009439511796733762,
+    "has_ip": 0.001580766855467898,
+    "has_port": 0.0028239184172460874,
+    "double_slash_path": 2.43474396637375e-05,
+    "punycode": 0.0,
+    "tld_abused": 0.3936410110527959,
+    "tld_len": 0.5109233884587218,
+    "shortener": 0.0,
+    "hosting_platform": 0.027629792498363677,
+    "host_entropy": 0.28070181323895393,
+    "path_entropy": 0.1193565995510473,
+    "digit_ratio": 0.05196442799462432,
+    "special_ratio": 0.13934376743896065,
+    "kw_host": 0.11758328808647978,
+    "kw_path": 0.02625081795594484,
+    "longest_host_token": 0.08159418617509741,
+    "avg_host_token": 0.4252497981665996,
+    "n_path_segments": 0.05303362417126038,
+    "path_script_ext": 0.02630419919757565,
+    "path_risky_ext": 4.878570039368177e-05,
+    "typo_is_brand": 0.001773566517033346,
+    "typo_min_dist": 0.19553241859673043,
+    "typo_max_sim": 0.08470799923488628,
+    "brand_in_label": 0.003543922067931431,
+    "brand_in_sub": 0.05005038743505996,
+    "brand_in_path": 0.01696072931364636,
+    "homoglyph_hit": 0.00011817214348843952,
+    "same_label_other_tld": 0.007764545149585962
+   },
+   "group_share": {
+    "Length and counts": 0.39078740807746365,
+    "Host structure": 0.27105021999699314,
+    "Randomness and ratios": 0.11890121321822379,
+    "Keywords and tokens": 0.13082648442662514,
+    "Path and file type": 0.01596161163033315,
+    "Typo-squatting and brand": 0.07247306265036121
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.744,
+    "top3_identical_share": 0.335,
+    "spearman_mean": 0.794283803108323,
+    "top3_sign_agreement": 0.9958333333333332
+   },
+   "offline": {
+    "auc_model": 0.9129048896302638,
+    "auc_R": 0.913094204587964,
+    "ap_model": 0.9249052183189788,
+    "ap_R": 0.9230063588670754,
+    "model_at_60": {
+     "recall": 0.7281553398058253,
+     "fpr": 0.07414730598121602
+    },
+    "R_at_60": {
+     "recall": 0.7312212570260603,
+     "fpr": 0.07464162135442412
+    },
+    "model_at_30": {
+     "recall": 0.8932038834951457,
+     "fpr": 0.2901631240731587
+    },
+    "R_at_30": {
+     "recall": 0.8911599386816556,
+     "fpr": 0.2862086010874938
+    },
+    "evidence_share_phish": 0.14665304036791008,
+    "evidence_share_legit": 0.033119130004943154,
+    "trusted_share_legit": 0.004943153732081068,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1657,
+      "phish": 0.12854556427278213
+     },
+     {
+      "band": "Medium",
+      "n": 741,
+      "phish": 0.4224021592442645
+     },
+     {
+      "band": "High",
+      "n": 383,
+      "phish": 0.7232375979112271
+     },
+     {
+      "band": "Critical",
+      "n": 1199,
+      "phish": 0.9624687239366139
+     }
+    ]
+   }
+  },
+  "50": {
+   "global_importance": {
+    "url_len": 0.0934745932150221,
+    "host_len": 0.5169768299122506,
+    "path_len": 0.0885773521400457,
+    "query_len": 0.019051795722099772,
+    "n_dots_host": 0.4615175702884582,
+    "n_hyphens_host": 0.44478176601157904,
+    "n_digits_host": 0.33155217293755257,
+    "n_digits_url": 0.05594362076337895,
+    "n_subdomains": 0.45624111874576,
+    "n_at": 0.006621303491129721,
+    "n_slashes": 0.08885653974791191,
+    "n_qmarks": 0.004980428985869701,
+    "n_equals": 0.024880493049627972,
+    "n_amps": 0.02052216263452903,
+    "n_percent": 0.004853976746583782,
+    "n_underscores": 0.006840406514656421,
+    "has_ip": 0.003291164738729329,
+    "has_port": 0.0016684252589087834,
+    "double_slash_path": 0.0,
+    "punycode": 2.4731918350287066e-05,
+    "tld_abused": 0.4314091156954899,
+    "tld_len": 0.5630271306728585,
+    "shortener": 0.0,
+    "hosting_platform": 0.025137245928660564,
+    "host_entropy": 0.3223532254580467,
+    "path_entropy": 0.09612809518814999,
+    "digit_ratio": 0.11451593125643905,
+    "special_ratio": 0.168317547162743,
+    "kw_host": 0.0887616067229662,
+    "kw_path": 0.009570464732142922,
+    "longest_host_token": 0.08554539424384633,
+    "avg_host_token": 0.40251539960735283,
+    "n_path_segments": 0.04367233362544943,
+    "path_script_ext": 0.030673709808958498,
+    "path_risky_ext": 0.003068491908166141,
+    "typo_is_brand": 0.0023951916309136977,
+    "typo_min_dist": 0.1594532045487854,
+    "typo_max_sim": 0.09461958265646053,
+    "brand_in_label": 0.0036335065786144024,
+    "brand_in_sub": 0.049053513766157235,
+    "brand_in_path": 0.026642258077677304,
+    "homoglyph_hit": 1.599238743404095e-05,
+    "same_label_other_tld": 0.010535801767919774
+   },
+   "group_share": {
+    "Length and counts": 0.40461617176260145,
+    "Host structure": 0.27618080134623635,
+    "Randomness and ratios": 0.13080079873831568,
+    "Keywords and tokens": 0.10936694229001208,
+    "Path and file type": 0.014438427750645957,
+    "Typo-squatting and brand": 0.06459685811218849
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7986666666666666,
+    "top3_identical_share": 0.4435,
+    "spearman_mean": 0.784516569098452,
+    "top3_sign_agreement": 0.9998333333333334
+   },
+   "offline": {
+    "auc_model": 0.9062777007984939,
+    "auc_R": 0.9055440065470055,
+    "ap_model": 0.9191992490743298,
+    "ap_R": 0.9167489958386594,
+    "model_at_60": {
+     "recall": 0.7212776919113859,
+     "fpr": 0.0744208969935929
+    },
+    "R_at_60": {
+     "recall": 0.7223080886141164,
+     "fpr": 0.07836372597338591
+    },
+    "model_at_30": {
+     "recall": 0.8763523956723338,
+     "fpr": 0.2858551010349926
+    },
+    "R_at_30": {
+     "recall": 0.8758371973209685,
+     "fpr": 0.2814194184327255
+    },
+    "evidence_share_phish": 0.12416280267903143,
+    "evidence_share_legit": 0.04090685066535239,
+    "trusted_share_legit": 0.0049285362247412515,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1699,
+      "phish": 0.1418481459682166
+     },
+     {
+      "band": "Medium",
+      "n": 710,
+      "phish": 0.4197183098591549
+     },
+     {
+      "band": "High",
+      "n": 394,
+      "phish": 0.7081218274111675
+     },
+     {
+      "band": "Critical",
+      "n": 1167,
+      "phish": 0.9622964867180805
+     }
+    ]
+   }
+  },
+  "51": {
+   "global_importance": {
+    "url_len": 0.05863406244046462,
+    "host_len": 0.5337273156593954,
+    "path_len": 0.06699054432655813,
+    "query_len": 0.02186239147921324,
+    "n_dots_host": 0.4308046965886004,
+    "n_hyphens_host": 0.4180402546348443,
+    "n_digits_host": 0.3262467381209946,
+    "n_digits_url": 0.07553017943819888,
+    "n_subdomains": 0.36699659692707476,
+    "n_at": 0.004278852185104444,
+    "n_slashes": 0.10138840206564366,
+    "n_qmarks": 0.005899417202457761,
+    "n_equals": 0.015299961772053464,
+    "n_amps": 0.012305024945596665,
+    "n_percent": 0.01419849869178514,
+    "n_underscores": 0.010095021343999332,
+    "has_ip": 0.0001412602432537824,
+    "has_port": 0.001155813014908063,
+    "double_slash_path": 0.00029348499821302244,
+    "punycode": 0.0,
+    "tld_abused": 0.46542786919720297,
+    "tld_len": 0.5071670651240319,
+    "shortener": 4.460071457679019e-05,
+    "hosting_platform": 0.024847263686591577,
+    "host_entropy": 0.2790991801388478,
+    "path_entropy": 0.12167267072868163,
+    "digit_ratio": 0.08500957215794387,
+    "special_ratio": 0.18352001918812968,
+    "kw_host": 0.07828500334179413,
+    "kw_path": 0.023403873603462036,
+    "longest_host_token": 0.11130826650870894,
+    "avg_host_token": 0.40710487477900814,
+    "n_path_segments": 0.041695167116483384,
+    "path_script_ext": 0.033053314884466264,
+    "path_risky_ext": 0.0002416249482034,
+    "typo_is_brand": 0.0018580782009654572,
+    "typo_min_dist": 0.20185605544437418,
+    "typo_max_sim": 0.08651912932396331,
+    "brand_in_label": 0.003396250695063138,
+    "brand_in_sub": 0.057930265668065875,
+    "brand_in_path": 0.022622189819821174,
+    "homoglyph_hit": 0.0,
+    "same_label_other_tld": 0.015339091377358009
+   },
+   "group_share": {
+    "Length and counts": 0.40181751521138365,
+    "Host structure": 0.2618800649449084,
+    "Randomness and ratios": 0.12833446453865802,
+    "Keywords and tokens": 0.11890077542052004,
+    "Path and file type": 0.014378895089762677,
+    "Typo-squatting and brand": 0.07468828479476697
+   },
+   "local_agreement": {
+    "top3_overlap_mean": 0.7425,
+    "top3_identical_share": 0.303,
+    "spearman_mean": 0.8395354466683537,
+    "top3_sign_agreement": 0.999
+   },
+   "offline": {
+    "auc_model": 0.9105583884107787,
+    "auc_R": 0.9091205037638009,
+    "ap_model": 0.9199354584785678,
+    "ap_R": 0.9152643955916497,
+    "model_at_60": {
+     "recall": 0.7307692307692307,
+     "fpr": 0.07294233612617053
+    },
+    "R_at_60": {
+     "recall": 0.7323717948717948,
+     "fpr": 0.07343518974864466
+    },
+    "model_at_30": {
+     "recall": 0.8899572649572649,
+     "fpr": 0.29275505174963035
+    },
+    "R_at_30": {
+     "recall": 0.8899572649572649,
+     "fpr": 0.295219319862001
+    },
+    "evidence_share_phish": 0.14583333333333334,
+    "evidence_share_legit": 0.04435682602267127,
+    "trusted_share_legit": 0.0049285362247412515,
+    "trusted_share_phish": 0.0,
+    "bands": [
+     {
+      "band": "Low",
+      "n": 1636,
+      "phish": 0.12591687041564792
+     },
+     {
+      "band": "Medium",
+      "n": 745,
+      "phish": 0.3959731543624161
+     },
+     {
+      "band": "High",
+      "n": 388,
+      "phish": 0.7268041237113402
+     },
+     {
+      "band": "Critical",
+      "n": 1132,
+      "phish": 0.9620141342756183
+     }
+    ]
+   }
+  }
+ },
+ "stability": {
+  "spearman_pairs_mean": 0.9819815133000717,
+  "spearman_pairs_min": 0.9730811348347882,
+  "top10_jaccard_mean": 0.9636363636363638,
+  "top10_jaccard_min": 0.8181818181818182,
+  "top10_in_all_seeds": [
+   "host_len",
+   "n_dots_host",
+   "n_hyphens_host",
+   "n_digits_host",
+   "n_subdomains",
+   "tld_abused",
+   "tld_len",
+   "host_entropy",
+   "avg_host_token"
+  ]
+ }
+}

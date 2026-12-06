@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+phishguard_data/
+catboost_info/
+ext/
+live_runs/
+*.log
+.DS_Store

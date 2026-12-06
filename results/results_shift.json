@@ -1,0 +1,685 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "describe": {
+  "Phishing.Database (raw)": {
+   "n": 3000,
+   "share_with_path": 0.7773333333333333,
+   "share_www": 0.096,
+   "mean_url_len": 79.78,
+   "mean_host_len": 22.911666870117188,
+   "share_abused_tld": 0.12266666442155838
+  },
+  "OpenDNS, generated paths": {
+   "n": 3000,
+   "share_with_path": 0.805,
+   "share_www": 0.408,
+   "mean_url_len": 59.84433333333333,
+   "mean_host_len": 14.89900016784668,
+   "share_abused_tld": 0.0010000000474974513
+  },
+  "Sahingoz legitimate": {
+   "n": 3000,
+   "share_with_path": 0.9516666666666667,
+   "share_www": 0.6243333333333333,
+   "mean_url_len": 60.751666666666665,
+   "mean_host_len": 18.04433250427246,
+   "share_abused_tld": 0.007000000216066837
+  },
+  "Malicious-URL corpus legitimate": {
+   "n": 3000,
+   "share_with_path": 0.8446666666666667,
+   "share_www": 0.0,
+   "mean_url_len": 54.50933333333333,
+   "mean_host_len": 15.705666542053223,
+   "share_abused_tld": 0.0
+  },
+  "CrUX origins": {
+   "n": 3000,
+   "share_with_path": 0.0,
+   "share_www": 0.28,
+   "mean_url_len": 25.543333333333333,
+   "mean_host_len": 17.534666061401367,
+   "share_abused_tld": 0.03500000014901161
+  },
+  "OpenPhish": {
+   "n": 106,
+   "share_with_path": 0.4339622641509434,
+   "share_www": 0.05660377358490566,
+   "mean_url_len": 70.76415094339623,
+   "mean_host_len": 26.830188751220703,
+   "share_abused_tld": 0.04716981202363968
+  },
+  "Sahingoz phishing": {
+   "n": 3000,
+   "share_with_path": 0.984,
+   "share_www": 0.278,
+   "mean_url_len": 78.41233333333334,
+   "mean_host_len": 19.003000259399414,
+   "share_abused_tld": 0.012333333492279053
+  }
+ },
+ "adv": {
+  "OpenDNS, generated paths vs Sahingoz legitimate": {
+   "full": [
+    0.9416996947966721,
+    0.006164640458653606
+   ],
+   "host-only": [
+    0.6637787687531332,
+    0.012411801848490254
+   ]
+  },
+  "OpenDNS, generated paths vs Malicious-URL corpus legitimate": {
+   "full": [
+    0.9635027264492555,
+    0.004191788995371339
+   ],
+   "host-only": [
+    0.6873902007226262,
+    0.014647490647851095
+   ]
+  },
+  "OpenDNS, generated paths vs CrUX origins": {
+   "full": [
+    0.9766045288330938,
+    0.0034870198225005152
+   ],
+   "host-only": [
+    0.7833525705305276,
+    0.005203518403065847
+   ]
+  },
+  "Sahingoz legitimate vs Malicious-URL corpus legitimate": {
+   "full": [
+    0.9012358836566726,
+    0.009418285605634038
+   ],
+   "host-only": [
+    0.5342244675275348,
+    0.028387479263848846
+   ]
+  },
+  "Sahingoz legitimate vs CrUX origins": {
+   "full": [
+    1.0,
+    0.0
+   ],
+   "host-only": [
+    0.7739441713114182,
+    0.010595091303203494
+   ]
+  },
+  "Malicious-URL corpus legitimate vs CrUX origins": {
+   "full": [
+    1.0,
+    0.0
+   ],
+   "host-only": [
+    0.7825253750885979,
+    0.01098317834238932
+   ]
+  }
+ },
+ "fp_drivers": {
+  "flag_rate": 1.0,
+  "top_mean_shap": [
+   [
+    "path_len",
+    8.463258743286133
+   ],
+   [
+    "n_slashes",
+    0.4842379093170166
+   ],
+   [
+    "n_dots_host",
+    0.3156774640083313
+   ],
+   [
+    "tld_len",
+    0.29992184042930603
+   ],
+   [
+    "avg_host_token",
+    0.2819310426712036
+   ],
+   [
+    "query_len",
+    0.14073827862739563
+   ]
+  ],
+  "crux_mean": {
+   "path_len": 0.0,
+   "n_slashes": 2.0,
+   "n_dots_host": 1.8255000114440918,
+   "tld_len": 2.6640000343322754,
+   "avg_host_token": 5.379936218261719,
+   "query_len": 0.0
+  },
+  "train_legit_mean": {
+   "path_len": 28.633800506591797,
+   "n_slashes": 4.329500198364258,
+   "n_dots_host": 1.2266000509262085,
+   "tld_len": 2.928999900817871,
+   "avg_host_token": 6.530513763427734,
+   "query_len": 3.494999885559082
+  },
+  "train_phish_mean": {
+   "path_len": 29.574399948120117,
+   "n_slashes": 4.330100059509277,
+   "n_dots_host": 1.7604999542236328,
+   "tld_len": 2.7753000259399414,
+   "avg_host_token": 6.400341987609863,
+   "query_len": 24.23870086669922
+  }
+ },
+ "loso": {
+  "OpenDNS, generated paths|full": [
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6113333333333333,
+    "OpenPhish (TPR)": 0.8048780487804879,
+    "Sahingoz phishing (TPR)": 0.6566666666666666,
+    "external AUC": 0.5440168804121451
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6166666666666667,
+    "OpenPhish (TPR)": 0.7560975609756098,
+    "Sahingoz phishing (TPR)": 0.667,
+    "external AUC": 0.5456661734078703
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6196666666666667,
+    "OpenPhish (TPR)": 0.8095238095238095,
+    "Sahingoz phishing (TPR)": 0.6543333333333333,
+    "external AUC": 0.5417890642121411
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.619,
+    "OpenPhish (TPR)": 0.8048780487804879,
+    "Sahingoz phishing (TPR)": 0.6706666666666666,
+    "external AUC": 0.5553011070919653
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.636,
+    "OpenPhish (TPR)": 0.7804878048780488,
+    "Sahingoz phishing (TPR)": 0.636,
+    "external AUC": 0.5311385509152691
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6066666666666667,
+    "OpenPhish (TPR)": 0.8048780487804879,
+    "Sahingoz phishing (TPR)": 0.6553333333333333,
+    "external AUC": 0.5550137564397677
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6066666666666667,
+    "OpenPhish (TPR)": 0.8095238095238095,
+    "Sahingoz phishing (TPR)": 0.6556666666666666,
+    "external AUC": 0.5582975016436555
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.627,
+    "OpenPhish (TPR)": 0.7619047619047619,
+    "Sahingoz phishing (TPR)": 0.655,
+    "external AUC": 0.5352100591715976
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.615,
+    "OpenPhish (TPR)": 0.7804878048780488,
+    "Sahingoz phishing (TPR)": 0.6706666666666666,
+    "external AUC": 0.5673054916146005
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.6133333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.6616666666666666,
+    "external AUC": 0.5472365449961635
+   }
+  ],
+  "OpenDNS, generated paths|host-only": [
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.11633333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.3566666666666667,
+    "external AUC": 0.7302511783404582
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.111,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.322,
+    "external AUC": 0.7143967992984764
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.12333333333333334,
+    "OpenPhish (TPR)": 0.6428571428571429,
+    "Sahingoz phishing (TPR)": 0.3486666666666667,
+    "external AUC": 0.7094212689020382
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.09433333333333334,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.311,
+    "external AUC": 0.7345725638496108
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.11833333333333333,
+    "OpenPhish (TPR)": 0.6341463414634146,
+    "Sahingoz phishing (TPR)": 0.33066666666666666,
+    "external AUC": 0.7160520662062918
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.12166666666666667,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.3526666666666667,
+    "external AUC": 0.713768332785268
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.11066666666666666,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.32566666666666666,
+    "external AUC": 0.7342375082182775
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.11733333333333333,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.33,
+    "external AUC": 0.7221761450799913
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.11566666666666667,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.35533333333333333,
+    "external AUC": 0.7272271182724981
+   },
+   {
+    "held-out legitimate: OpenDNS, generated paths (FPR)": 0.092,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.31666666666666665,
+    "external AUC": 0.7329000328839197
+   }
+  ],
+  "Sahingoz legitimate|full": [
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.14066666666666666,
+    "OpenPhish (TPR)": 0.7857142857142857,
+    "Sahingoz phishing (TPR)": 0.6496666666666666,
+    "external AUC": 0.8464448827525751
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.13533333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.612,
+    "external AUC": 0.8303868793160145
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.12333333333333334,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.62,
+    "external AUC": 0.8404759478413324
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.13766666666666666,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.6243333333333333,
+    "external AUC": 0.8185667543571193
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.135,
+    "OpenPhish (TPR)": 0.7560975609756098,
+    "Sahingoz phishing (TPR)": 0.6153333333333333,
+    "external AUC": 0.8238138222076073
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.12466666666666666,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.601,
+    "external AUC": 0.8392865833607365
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.14,
+    "OpenPhish (TPR)": 0.7619047619047619,
+    "Sahingoz phishing (TPR)": 0.621,
+    "external AUC": 0.8240139710716633
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.15166666666666667,
+    "OpenPhish (TPR)": 0.6904761904761905,
+    "Sahingoz phishing (TPR)": 0.6156666666666667,
+    "external AUC": 0.8207829278983124
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.12266666666666666,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.6353333333333333,
+    "external AUC": 0.8384349994519347
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.125,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.6216666666666667,
+    "external AUC": 0.8253703825495998
+   }
+  ],
+  "Sahingoz legitimate|host-only": [
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.16933333333333334,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.37633333333333335,
+    "external AUC": 0.6816105084374314
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.16533333333333333,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.36633333333333334,
+    "external AUC": 0.6761564178450071
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.16566666666666666,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.3596666666666667,
+    "external AUC": 0.6677640258601797
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.16833333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.3496666666666667,
+    "external AUC": 0.6659264496327962
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.17633333333333334,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.37433333333333335,
+    "external AUC": 0.6697145127699221
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.16366666666666665,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.362,
+    "external AUC": 0.6737390112901458
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.217,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.406,
+    "external AUC": 0.662630013149244
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.20833333333333334,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.409,
+    "external AUC": 0.6666334100372562
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.17466666666666666,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.37566666666666665,
+    "external AUC": 0.6776495670283897
+   },
+   {
+    "held-out legitimate: Sahingoz legitimate (FPR)": 0.15533333333333332,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.35633333333333334,
+    "external AUC": 0.6698486243560232
+   }
+  ],
+  "Malicious-URL corpus legitimate|full": [
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4086666666666667,
+    "OpenPhish (TPR)": 0.8571428571428571,
+    "Sahingoz phishing (TPR)": 0.6586666666666666,
+    "external AUC": 0.6831079333771641
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4053333333333333,
+    "OpenPhish (TPR)": 0.8780487804878049,
+    "Sahingoz phishing (TPR)": 0.648,
+    "external AUC": 0.6873589827907487
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4176666666666667,
+    "OpenPhish (TPR)": 0.8571428571428571,
+    "Sahingoz phishing (TPR)": 0.6386666666666667,
+    "external AUC": 0.6722280845934692
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.39366666666666666,
+    "OpenPhish (TPR)": 0.8536585365853658,
+    "Sahingoz phishing (TPR)": 0.622,
+    "external AUC": 0.6728952647155542
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4106666666666667,
+    "OpenPhish (TPR)": 0.8292682926829268,
+    "Sahingoz phishing (TPR)": 0.649,
+    "external AUC": 0.6826090650005481
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.42933333333333334,
+    "OpenPhish (TPR)": 0.8048780487804879,
+    "Sahingoz phishing (TPR)": 0.638,
+    "external AUC": 0.6705291570755234
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4003333333333333,
+    "OpenPhish (TPR)": 0.8809523809523809,
+    "Sahingoz phishing (TPR)": 0.6513333333333333,
+    "external AUC": 0.6829135985097523
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.4043333333333333,
+    "OpenPhish (TPR)": 0.8333333333333334,
+    "Sahingoz phishing (TPR)": 0.6416666666666667,
+    "external AUC": 0.6790934692088539
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.353,
+    "OpenPhish (TPR)": 0.8292682926829268,
+    "Sahingoz phishing (TPR)": 0.6366666666666667,
+    "external AUC": 0.685572399430012
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.37866666666666665,
+    "OpenPhish (TPR)": 0.9024390243902439,
+    "Sahingoz phishing (TPR)": 0.6376666666666667,
+    "external AUC": 0.6835755234023896
+   }
+  ],
+  "Malicious-URL corpus legitimate|host-only": [
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.245,
+    "OpenPhish (TPR)": 0.6666666666666666,
+    "Sahingoz phishing (TPR)": 0.4146666666666667,
+    "external AUC": 0.6520928117466579
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.19766666666666666,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.38866666666666666,
+    "external AUC": 0.6511280828674778
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.20866666666666667,
+    "OpenPhish (TPR)": 0.6666666666666666,
+    "Sahingoz phishing (TPR)": 0.38266666666666665,
+    "external AUC": 0.650888231426693
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.19066666666666668,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.36,
+    "external AUC": 0.6468647922832402
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.17866666666666667,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.34933333333333333,
+    "external AUC": 0.6518776170119478
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.226,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.38133333333333336,
+    "external AUC": 0.6349036501150936
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.19733333333333333,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.37733333333333335,
+    "external AUC": 0.6602538351961429
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.20233333333333334,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.38966666666666666,
+    "external AUC": 0.6654907407407408
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.181,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.399,
+    "external AUC": 0.6687193905513537
+   },
+   {
+    "held-out legitimate: Malicious-URL corpus legitimate (FPR)": 0.19333333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.37966666666666665,
+    "external AUC": 0.6572987504110489
+   }
+  ],
+  "CrUX origins|full": [
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.8196666666666667,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.5426666666666666,
+    "external AUC": 0.3353284023668639
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.774,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.5596666666666666,
+    "external AUC": 0.39213920859366436
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.793,
+    "OpenPhish (TPR)": 0.7272727272727273,
+    "Sahingoz phishing (TPR)": 0.5503333333333333,
+    "external AUC": 0.35073806395094176
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.7833333333333333,
+    "OpenPhish (TPR)": 0.7560975609756098,
+    "Sahingoz phishing (TPR)": 0.571,
+    "external AUC": 0.37620519565932264
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.777,
+    "OpenPhish (TPR)": 0.6829268292682927,
+    "Sahingoz phishing (TPR)": 0.537,
+    "external AUC": 0.3697165406116409
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.7406666666666667,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.554,
+    "external AUC": 0.3955272388468705
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.7806666666666666,
+    "OpenPhish (TPR)": 0.7619047619047619,
+    "Sahingoz phishing (TPR)": 0.522,
+    "external AUC": 0.3567719701950471
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.7923333333333333,
+    "OpenPhish (TPR)": 0.6666666666666666,
+    "Sahingoz phishing (TPR)": 0.5303333333333333,
+    "external AUC": 0.35365231207538905
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.774,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.5556666666666666,
+    "external AUC": 0.37178877562205415
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.7736666666666666,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.532,
+    "external AUC": 0.37970503123972377
+   }
+  ],
+  "CrUX origins|host-only": [
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.496,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.4533333333333333,
+    "external AUC": 0.47073767258382637
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.48333333333333334,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.424,
+    "external AUC": 0.4678288391976324
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.488,
+    "OpenPhish (TPR)": 0.7272727272727273,
+    "Sahingoz phishing (TPR)": 0.4256666666666667,
+    "external AUC": 0.4754232917214192
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.5,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.43466666666666665,
+    "external AUC": 0.4673205634111586
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.517,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.434,
+    "external AUC": 0.4660246629398225
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.4593333333333333,
+    "OpenPhish (TPR)": 0.7073170731707317,
+    "Sahingoz phishing (TPR)": 0.43333333333333335,
+    "external AUC": 0.4820484489751178
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.47633333333333333,
+    "OpenPhish (TPR)": 0.7380952380952381,
+    "Sahingoz phishing (TPR)": 0.444,
+    "external AUC": 0.4862041420118344
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.4623333333333333,
+    "OpenPhish (TPR)": 0.7142857142857143,
+    "Sahingoz phishing (TPR)": 0.4226666666666667,
+    "external AUC": 0.4780133683979838
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.48333333333333334,
+    "OpenPhish (TPR)": 0.7317073170731707,
+    "Sahingoz phishing (TPR)": 0.42966666666666664,
+    "external AUC": 0.4750829770908692
+   },
+   {
+    "held-out legitimate: CrUX origins (FPR)": 0.4583333333333333,
+    "OpenPhish (TPR)": 0.6585365853658537,
+    "Sahingoz phishing (TPR)": 0.43266666666666664,
+    "external AUC": 0.48412446563630385
+   }
+  ]
+ }
+}

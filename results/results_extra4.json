@@ -1,0 +1,3342 @@
+{
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51
+ ],
+ "runs": {
+  "T1_42": {
+   "n_train": 13964,
+   "n_val": 1973,
+   "n_test": 4063,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.823263975933818,
+     "accuracy": 0.8264828944129953,
+     "auc": 0.9083887205445147,
+     "ap": 0.9248969259865156
+    },
+    "XGBoost": {
+     "f1": 0.8252451596680915,
+     "accuracy": 0.8289441299532365,
+     "auc": 0.9070792781621608,
+     "ap": 0.9241791144534308
+    },
+    "Soft vote": {
+     "f1": 0.8268409148027143,
+     "accuracy": 0.8304208712773813,
+     "auc": 0.9088027006628043,
+     "ap": 0.9254843260312791
+    },
+    "LightGBM": {
+     "f1": 0.8201655379984951,
+     "accuracy": 0.8235294117647058,
+     "auc": 0.9023863723949914,
+     "ap": 0.9212122580828469
+    },
+    "Random Forest": {
+     "f1": 0.8101140307387209,
+     "accuracy": 0.811469357617524,
+     "auc": 0.8908844874281412,
+     "ap": 0.9072682939896016
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 68,
+     "label": 1,
+     "positive_rate_t05": 0.9117647058823529,
+     "positive_rate_val5fpr": 0.8235294117647058
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6506666666666666,
+     "positive_rate_val5fpr": 0.4493333333333333
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.2633333333333333,
+     "positive_rate_val5fpr": 0.16233333333333333
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.441,
+     "positive_rate_val5fpr": 0.23466666666666666
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.378,
+     "positive_rate_val5fpr": 0.242
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.528,
+     "positive_rate_val5fpr": 0.37666666666666665
+    }
+   },
+   "val5fpr_threshold": 0.6793882454383856,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9088027006628043,
+      "ap": 0.9254843260312791,
+      "brier": 0.11992850411967777,
+      "ece": 0.020964551223397552
+     },
+     "Equation (1)": {
+      "auc": 0.9077688410641132,
+      "ap": 0.9224192990769162,
+      "brier": 0.1204488555254738,
+      "ece": 0.019328082697514126,
+      "tpr_val5": 0.6819941916747337,
+      "fpr_val5": 0.06009013520280421
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.906273737809037,
+      "ap": 0.9145880345575332,
+      "brier": 0.12184080535019517,
+      "ece": 0.029826687717310004
+     },
+     "Learned fusion": {
+      "auc": 0.9081041698074701,
+      "ap": 0.9249645813314037,
+      "brier": 0.12053971989322428,
+      "ece": 0.017961291314392683,
+      "tpr_val5": 0.6781219748305906,
+      "fpr_val5": 0.057085628442663995
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6610560788787484,
+      "ap": 0.3417483254135079,
+      "brier": 0.27215026737497744,
+      "ece": 0.2538626889208013
+     },
+     "Equation (1)": {
+      "auc": 0.6711902053455021,
+      "ap": 0.35617107826798716,
+      "brier": 0.27107566574839304,
+      "ece": 0.25748546066727884,
+      "tpr_val5": 0.4680573663624511,
+      "fpr_val5": 0.2516
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6693794817470664,
+      "ap": 0.34301714889044244,
+      "brier": 0.26903088424092625,
+      "ece": 0.24517950722836815
+     },
+     "Learned fusion": {
+      "auc": 0.6635680573663625,
+      "ap": 0.3448944870235736,
+      "brier": 0.2715320946589632,
+      "ece": 0.24969910667888773,
+      "tpr_val5": 0.46773142112125166,
+      "fpr_val5": 0.2597
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.4387210667299785,
+     "logit p_XGB": 0.6061656154162751,
+     "homoglyph": 0.0,
+     "close_typo": 0.19006920243379688,
+     "brand_in_sub": 0.35157109487024296,
+     "brand_in_label": -0.8207708595322307,
+     "same_label_other_tld": 0.515319862552755,
+     "brand_in_path": 0.16840019951301952,
+     "hosting": 2.385147398731146,
+     "shortener": -0.09102183885660302,
+     "trusted": -0.32889092067725845
+    },
+    "intercept": -0.04893231395856471
+   }
+  },
+  "T2_42": {
+   "n_train": 13942,
+   "n_val": 2018,
+   "n_test": 4040,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.7949393779652082,
+     "accuracy": 0.8074257425742575,
+     "auc": 0.8915343273456822
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 43,
+     "label": 1,
+     "positive_rate_t05": 0.6744186046511628,
+     "positive_rate_val5fpr": 0.5116279069767442
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5383333333333333,
+     "positive_rate_val5fpr": 0.32
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.10133333333333333,
+     "positive_rate_val5fpr": 0.04466666666666667
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.07966666666666666,
+     "positive_rate_val5fpr": 0.023333333333333334
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.533,
+     "positive_rate_val5fpr": 0.3
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.6876666666666666,
+     "positive_rate_val5fpr": 0.442
+    }
+   },
+   "val5fpr_threshold": 0.7452157943038216
+  },
+  "T3_42": {
+   "n_train": 14120,
+   "n_val": 1980,
+   "n_test": 3900,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9335058214747736,
+     "accuracy": 0.9341025641025641,
+     "auc": 0.9849963510608222
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 52,
+     "label": 1,
+     "positive_rate_t05": 0.5384615384615384,
+     "positive_rate_val5fpr": 0.5192307692307693
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7236666666666667,
+     "positive_rate_val5fpr": 0.7066666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.27066666666666667,
+     "positive_rate_val5fpr": 0.25166666666666665
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.065,
+     "positive_rate_val5fpr": 0.05533333333333333
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.5435954436706094,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9849963510608222,
+      "ap": 0.9863174341480317,
+      "brier": 0.04700101515540997,
+      "ece": 0.012435887325015686
+     },
+     "Equation (1)": {
+      "auc": 0.9847771517235484,
+      "ap": 0.9850742252627184,
+      "brier": 0.04676417948717949,
+      "ece": 0.011643589743589719,
+      "tpr_val5": 0.9203084832904884,
+      "fpr_val5": 0.05166240409207161
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9838063366623054,
+      "ap": 0.98194378445987,
+      "brier": 0.0482235887480687,
+      "ece": 0.01681834444898421
+     },
+     "Learned fusion": {
+      "auc": 0.9850670944582147,
+      "ap": 0.9863942215444401,
+      "brier": 0.04690167568659544,
+      "ece": 0.015433490542910863,
+      "tpr_val5": 0.9208226221079692,
+      "fpr_val5": 0.05319693094629156
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.584862876802097,
+      "ap": 0.30042089519273707,
+      "brier": 0.4100115524291133,
+      "ece": 0.3786460203668834
+     },
+     "Equation (1)": {
+      "auc": 0.5860780307994757,
+      "ap": 0.2540869054725309,
+      "brier": 0.40954380937787316,
+      "ece": 0.3784079068342017,
+      "tpr_val5": 0.7057667103538663,
+      "fpr_val5": 0.4906
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5826458551769331,
+      "ap": 0.2579887959336335,
+      "brier": 0.40761406203427913,
+      "ece": 0.37214472617570765
+     },
+     "Learned fusion": {
+      "auc": 0.5816336828309305,
+      "ap": 0.290523927630891,
+      "brier": 0.408708135853734,
+      "ece": 0.3751493138639581,
+      "tpr_val5": 0.7060943643512451,
+      "fpr_val5": 0.4945
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.6371894538486467,
+     "logit p_XGB": 0.4301669066977539,
+     "homoglyph": 0.014721753018784664,
+     "close_typo": 0.0032164478255943983,
+     "brand_in_sub": 0.15447466522494643,
+     "brand_in_label": 0.33468893501736807,
+     "same_label_other_tld": 0.4935908529990651,
+     "brand_in_path": -0.6022858923249182,
+     "hosting": 0.5117299071683956,
+     "shortener": 0.0,
+     "trusted": -0.04781387326420127
+    },
+    "intercept": -0.3789475024403049
+   }
+  },
+  "T1_43": {
+   "n_train": 14040,
+   "n_val": 1981,
+   "n_test": 3979,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.808320168509742,
+     "accuracy": 0.8170394571500377,
+     "auc": 0.8980318790123519,
+     "ap": 0.9168037123657022
+    },
+    "XGBoost": {
+     "f1": 0.8103855232100708,
+     "accuracy": 0.8182960542849962,
+     "auc": 0.8989417875793627,
+     "ap": 0.9174471991391295
+    },
+    "Soft vote": {
+     "f1": 0.8106259863229879,
+     "accuracy": 0.8190500125659713,
+     "auc": 0.8995088540179734,
+     "ap": 0.9181470625687471
+    },
+    "LightGBM": {
+     "f1": 0.8035481346204018,
+     "accuracy": 0.810756471475245,
+     "auc": 0.892047426915507,
+     "ap": 0.91323253436831
+    },
+    "Random Forest": {
+     "f1": 0.8022774327122153,
+     "accuracy": 0.8079919577783362,
+     "auc": 0.8864809794623165,
+     "ap": 0.9022805593588112
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 54,
+     "label": 1,
+     "positive_rate_t05": 0.8703703703703703,
+     "positive_rate_val5fpr": 0.7962962962962963
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.631,
+     "positive_rate_val5fpr": 0.49366666666666664
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.23466666666666666,
+     "positive_rate_val5fpr": 0.15633333333333332
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.418,
+     "positive_rate_val5fpr": 0.267
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.365,
+     "positive_rate_val5fpr": 0.267
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.49033333333333334,
+     "positive_rate_val5fpr": 0.36666666666666664
+    }
+   },
+   "val5fpr_threshold": 0.6394441059379161,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.8995088540179734,
+      "ap": 0.9181470625687471,
+      "brier": 0.12534421402790477,
+      "ece": 0.017281356091694813
+     },
+     "Equation (1)": {
+      "auc": 0.8989582096415191,
+      "ap": 0.9158073017454343,
+      "brier": 0.12560100527770796,
+      "ece": 0.01895953757225433,
+      "tpr_val5": 0.683049147442327,
+      "fpr_val5": 0.062468513853904284
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.8977064695345482,
+      "ap": 0.9059999748414056,
+      "brier": 0.12735862387509936,
+      "ece": 0.03674930821297266
+     },
+     "Learned fusion": {
+      "auc": 0.898542731468966,
+      "ap": 0.9171584367888884,
+      "brier": 0.1277579495436552,
+      "ece": 0.035747603593772125,
+      "tpr_val5": 0.6880641925777332,
+      "fpr_val5": 0.07052896725440806
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6838061067452521,
+      "ap": 0.3612073517016716,
+      "brier": 0.2570769238143228,
+      "ece": 0.23741038931867303
+     },
+     "Equation (1)": {
+      "auc": 0.6920283562540931,
+      "ap": 0.37079297724756477,
+      "brier": 0.2562624406312241,
+      "ece": 0.24084035544660642,
+      "tpr_val5": 0.49246889325474785,
+      "fpr_val5": 0.2446
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6900381794368042,
+      "ap": 0.36030066013456724,
+      "brier": 0.26962149877474084,
+      "ece": 0.24920644922486956
+     },
+     "Learned fusion": {
+      "auc": 0.6855680582842175,
+      "ap": 0.36393380024060634,
+      "brier": 0.27395795943153556,
+      "ece": 0.2525497128446721,
+      "tpr_val5": 0.5052390307793059,
+      "fpr_val5": 0.2638
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.6735948523230293,
+     "logit p_XGB": 0.5609998799138495,
+     "homoglyph": 0.003693781111686224,
+     "close_typo": -0.7036093884963849,
+     "brand_in_sub": 0.04986583409540218,
+     "brand_in_label": -1.071702253420769,
+     "same_label_other_tld": -0.15058089338915895,
+     "brand_in_path": 0.149948242380148,
+     "hosting": 0.3035051805488512,
+     "shortener": 0.0,
+     "trusted": -0.34428137532795317
+    },
+    "intercept": 0.12833560667589133
+   }
+  },
+  "T2_43": {
+   "n_train": 14079,
+   "n_val": 1935,
+   "n_test": 3986,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8258196721311475,
+     "accuracy": 0.8294029101856498,
+     "auc": 0.9081542558655235
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 56,
+     "label": 1,
+     "positive_rate_t05": 0.7142857142857143,
+     "positive_rate_val5fpr": 0.6607142857142857
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5703333333333334,
+     "positive_rate_val5fpr": 0.434
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.101,
+     "positive_rate_val5fpr": 0.05366666666666667
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.08833333333333333,
+     "positive_rate_val5fpr": 0.03766666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.53,
+     "positive_rate_val5fpr": 0.354
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.673,
+     "positive_rate_val5fpr": 0.476
+    }
+   },
+   "val5fpr_threshold": 0.6618188968065052
+  },
+  "T3_43": {
+   "n_train": 13986,
+   "n_val": 1969,
+   "n_test": 4045,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9358974358974359,
+     "accuracy": 0.9357231149567367,
+     "auc": 0.9851741935042048
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 52,
+     "label": 1,
+     "positive_rate_t05": 0.5192307692307693,
+     "positive_rate_val5fpr": 0.5
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7173333333333334,
+     "positive_rate_val5fpr": 0.646
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.21233333333333335,
+     "positive_rate_val5fpr": 0.14566666666666667
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.043333333333333335,
+     "positive_rate_val5fpr": 0.024666666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.6534939990983448,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9851741935042048,
+      "ap": 0.9871146179118699,
+      "brier": 0.04664190958409516,
+      "ece": 0.005146689728035266
+     },
+     "Equation (1)": {
+      "auc": 0.9855484034442967,
+      "ap": 0.9869904802278644,
+      "brier": 0.04618840543881335,
+      "ece": 0.006004944375772611,
+      "tpr_val5": 0.8925459825750242,
+      "fpr_val5": 0.025265285497726123
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9851661223094182,
+      "ap": 0.984970978579698,
+      "brier": 0.04696372428398441,
+      "ece": 0.007852423255143721
+     },
+     "Learned fusion": {
+      "auc": 0.9845568693938828,
+      "ap": 0.9866186981405853,
+      "brier": 0.04787501281868488,
+      "ece": 0.006233637168315606,
+      "tpr_val5": 0.8925459825750242,
+      "fpr_val5": 0.029307731177362305
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5949284731323723,
+      "ap": 0.2943305193987496,
+      "brier": 0.39672018252292196,
+      "ece": 0.35544515794293696
+     },
+     "Equation (1)": {
+      "auc": 0.5947157929226736,
+      "ap": 0.25455106486150175,
+      "brier": 0.39608138216365313,
+      "ece": 0.3558918173460006,
+      "tpr_val5": 0.6480996068152032,
+      "fpr_val5": 0.4485
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5957225425950197,
+      "ap": 0.2591252085857285,
+      "brier": 0.39517603886001657,
+      "ece": 0.36012632893407265
+     },
+     "Learned fusion": {
+      "auc": 0.6020952326343382,
+      "ap": 0.3196017394271614,
+      "brier": 0.3972966791422355,
+      "ece": 0.3560863432828033,
+      "tpr_val5": 0.6520314547837484,
+      "fpr_val5": 0.454
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.6578202136846159,
+     "logit p_XGB": 0.3076557083760669,
+     "homoglyph": 0.0,
+     "close_typo": 0.0020082787247495755,
+     "brand_in_sub": 0.7595088785289311,
+     "brand_in_label": -0.06019062358117107,
+     "same_label_other_tld": -0.7148020142798834,
+     "brand_in_path": 0.5732213677536985,
+     "hosting": 0.43129345333438707,
+     "shortener": -0.5418314805113129,
+     "trusted": 2.205517923207805
+    },
+    "intercept": -0.12387353266314569
+   }
+  },
+  "T1_44": {
+   "n_train": 13922,
+   "n_val": 2026,
+   "n_test": 4052,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8062960142168063,
+     "accuracy": 0.8116979269496545,
+     "auc": 0.8982098899084001,
+     "ap": 0.9156206904552495
+    },
+    "XGBoost": {
+     "f1": 0.8022483392948391,
+     "accuracy": 0.8089832181638696,
+     "auc": 0.8963942514005274,
+     "ap": 0.913778816082685
+    },
+    "Soft vote": {
+     "f1": 0.8057113717491076,
+     "accuracy": 0.8119447186574531,
+     "auc": 0.8985271054725903,
+     "ap": 0.9158668570181858
+    },
+    "LightGBM": {
+     "f1": 0.8022369089984749,
+     "accuracy": 0.8079960513326753,
+     "auc": 0.8954833233852971,
+     "ap": 0.9131330366107957
+    },
+    "Random Forest": {
+     "f1": 0.7997995489852168,
+     "accuracy": 0.8028134254689042,
+     "auc": 0.8822217134419424,
+     "ap": 0.9005939859161217
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 45,
+     "label": 1,
+     "positive_rate_t05": 0.8666666666666667,
+     "positive_rate_val5fpr": 0.8
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6153333333333333,
+     "positive_rate_val5fpr": 0.4663333333333333
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.25133333333333335,
+     "positive_rate_val5fpr": 0.17033333333333334
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.44066666666666665,
+     "positive_rate_val5fpr": 0.2956666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.335,
+     "positive_rate_val5fpr": 0.257
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.5063333333333333,
+     "positive_rate_val5fpr": 0.372
+    }
+   },
+   "val5fpr_threshold": 0.650184005043801,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.8985271054725903,
+      "ap": 0.9158668570181858,
+      "brier": 0.12901896362972098,
+      "ece": 0.018813501440448563
+     },
+     "Equation (1)": {
+      "auc": 0.89729640173681,
+      "ap": 0.9109881593322431,
+      "brier": 0.12954109081934845,
+      "ece": 0.016502961500493588,
+      "tpr_val5": 0.6650671785028791,
+      "fpr_val5": 0.07063008130081301
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.8938993180718756,
+      "ap": 0.8965777911929133,
+      "brier": 0.13218321357572888,
+      "ece": 0.026031697773880865
+     },
+     "Learned fusion": {
+      "auc": 0.8968222851614314,
+      "ap": 0.9142124463754268,
+      "brier": 0.13014788100483668,
+      "ece": 0.01743287874709167,
+      "tpr_val5": 0.6641074856046065,
+      "fpr_val5": 0.07367886178861789
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6548224137931035,
+      "ap": 0.3260180306688715,
+      "brier": 0.2700139809475747,
+      "ece": 0.24787973554223366
+     },
+     "Equation (1)": {
+      "auc": 0.6666264860426929,
+      "ap": 0.34548036654840014,
+      "brier": 0.2674639708700651,
+      "ece": 0.2479302414718283,
+      "tpr_val5": 0.4715927750410509,
+      "fpr_val5": 0.2635
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6655005582922825,
+      "ap": 0.3358382665907539,
+      "brier": 0.2746840586516127,
+      "ece": 0.253763395728103
+     },
+     "Learned fusion": {
+      "auc": 0.6510992939244663,
+      "ap": 0.32326637307453765,
+      "brier": 0.27943285328736883,
+      "ece": 0.2591217984828196,
+      "tpr_val5": 0.46469622331691296,
+      "fpr_val5": 0.2733
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.23843579985759092,
+     "logit p_XGB": 0.7982135236104787,
+     "homoglyph": 0.00021124106802546865,
+     "close_typo": 0.0032332022268050514,
+     "brand_in_sub": 0.3618870688547314,
+     "brand_in_label": 0.6575525984323966,
+     "same_label_other_tld": -0.7756068588243189,
+     "brand_in_path": -0.0781425561950541,
+     "hosting": 0.027468881845096948,
+     "shortener": -0.29796263158826086,
+     "trusted": -0.21633598347037772
+    },
+    "intercept": 0.08100132447531186
+   }
+  },
+  "T2_44": {
+   "n_train": 14020,
+   "n_val": 1995,
+   "n_test": 3985,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8018917498686284,
+     "accuracy": 0.8107904642409034,
+     "auc": 0.9028879652371056
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 60,
+     "label": 1,
+     "positive_rate_t05": 0.75,
+     "positive_rate_val5fpr": 0.6833333333333333
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.533,
+     "positive_rate_val5fpr": 0.32466666666666666
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.10166666666666667,
+     "positive_rate_val5fpr": 0.043
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.08633333333333333,
+     "positive_rate_val5fpr": 0.019
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.506,
+     "positive_rate_val5fpr": 0.299
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.694,
+     "positive_rate_val5fpr": 0.43266666666666664
+    }
+   },
+   "val5fpr_threshold": 0.7282220888202953
+  },
+  "T3_44": {
+   "n_train": 14140,
+   "n_val": 1968,
+   "n_test": 3892,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9371134020618557,
+     "accuracy": 0.9373072970195272,
+     "auc": 0.9847392449294543
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 62,
+     "label": 1,
+     "positive_rate_t05": 0.5967741935483871,
+     "positive_rate_val5fpr": 0.5967741935483871
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7223333333333334,
+     "positive_rate_val5fpr": 0.7223333333333334
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.26266666666666666,
+     "positive_rate_val5fpr": 0.26266666666666666
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.049666666666666665,
+     "positive_rate_val5fpr": 0.049666666666666665
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.4994278924060147,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9847392449294543,
+      "ap": 0.9863202962460436,
+      "brier": 0.04638311054836774,
+      "ece": 0.007649935171202946
+     },
+     "Equation (1)": {
+      "auc": 0.9841922090899584,
+      "ap": 0.9843985971609798,
+      "brier": 0.046362846865364855,
+      "ece": 0.004434737923946553,
+      "tpr_val5": 0.9295199182839632,
+      "fpr_val5": 0.05480868665977249
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.982687365386667,
+      "ap": 0.9794710574300131,
+      "brier": 0.04654784704802151,
+      "ece": 0.011649749962279398
+     },
+     "Learned fusion": {
+      "auc": 0.984847252488399,
+      "ap": 0.9864795978908346,
+      "brier": 0.046228256948831634,
+      "ece": 0.010154238431126443,
+      "tpr_val5": 0.9279877425944841,
+      "fpr_val5": 0.05015511892450879
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5897653331156107,
+      "ap": 0.28579378636558184,
+      "brier": 0.40639185776889614,
+      "ece": 0.37476499241657735
+     },
+     "Equation (1)": {
+      "auc": 0.5933970117570214,
+      "ap": 0.2596678470434204,
+      "brier": 0.4061574644005512,
+      "ece": 0.37507119889756557,
+      "tpr_val5": 0.7237099934683213,
+      "fpr_val5": 0.494
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6172520901371652,
+      "ap": 0.28117121985609334,
+      "brier": 0.41007468618954535,
+      "ece": 0.3874589601872087
+     },
+     "Learned fusion": {
+      "auc": 0.5908800947093403,
+      "ap": 0.29129274873676436,
+      "brier": 0.41335553701372935,
+      "ece": 0.3891508580627119,
+      "tpr_val5": 0.7240365774003918,
+      "fpr_val5": 0.4976
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.7868366600191181,
+     "logit p_XGB": 0.390325107159074,
+     "homoglyph": 0.004304724703264492,
+     "close_typo": 0.29364347972186045,
+     "brand_in_sub": 0.655679698422278,
+     "brand_in_label": 0.011895376543395692,
+     "same_label_other_tld": -0.0004989670781022164,
+     "brand_in_path": -0.04525887988819146,
+     "hosting": 0.6994123555761477,
+     "shortener": 0.0,
+     "trusted": -0.09736068524289791
+    },
+    "intercept": 0.054349429832146724
+   }
+  },
+  "T1_45": {
+   "n_train": 14036,
+   "n_val": 1985,
+   "n_test": 3979,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.805014670578821,
+     "accuracy": 0.8162854988690625,
+     "auc": 0.9033416303734324,
+     "ap": 0.9162410776840415
+    },
+    "XGBoost": {
+     "f1": 0.8040959310158987,
+     "accuracy": 0.8172907765770294,
+     "auc": 0.9028763746078233,
+     "ap": 0.915583590344155
+    },
+    "Soft vote": {
+     "f1": 0.8070739549839229,
+     "accuracy": 0.8190500125659713,
+     "auc": 0.9044103416894936,
+     "ap": 0.9169867069050575
+    },
+    "LightGBM": {
+     "f1": 0.7936336660372268,
+     "accuracy": 0.8077406383513446,
+     "auc": 0.8951883483685603,
+     "ap": 0.9098739828002285
+    },
+    "Random Forest": {
+     "f1": 0.7921734531993654,
+     "accuracy": 0.8024629303845188,
+     "auc": 0.8807208268339012,
+     "ap": 0.8936741570188205
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 57,
+     "label": 1,
+     "positive_rate_t05": 0.8421052631578947,
+     "positive_rate_val5fpr": 0.7192982456140351
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6546666666666666,
+     "positive_rate_val5fpr": 0.48833333333333334
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.24433333333333335,
+     "positive_rate_val5fpr": 0.16966666666666666
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.433,
+     "positive_rate_val5fpr": 0.274
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.347,
+     "positive_rate_val5fpr": 0.219
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.5003333333333333,
+     "positive_rate_val5fpr": 0.35
+    }
+   },
+   "val5fpr_threshold": 0.6585533590001731,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9044103416894936,
+      "ap": 0.9169867069050575,
+      "brier": 0.12455790690485455,
+      "ece": 0.017376980161664835
+     },
+     "Equation (1)": {
+      "auc": 0.9020961900820558,
+      "ap": 0.9118594685101147,
+      "brier": 0.12536285498869063,
+      "ece": 0.015702437798441844,
+      "tpr_val5": 0.6486622917718324,
+      "fpr_val5": 0.05105105105105105
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9003253632228897,
+      "ap": 0.9021009842396296,
+      "brier": 0.1268604559086543,
+      "ece": 0.024140113531056585
+     },
+     "Learned fusion": {
+      "auc": 0.9039063040829826,
+      "ap": 0.9165463580512643,
+      "brier": 0.1250318838843222,
+      "ece": 0.021869067055682007,
+      "tpr_val5": 0.6476527006562343,
+      "fpr_val5": 0.05205205205205205
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6816861792607132,
+      "ap": 0.34483948036670586,
+      "brier": 0.2623434648304407,
+      "ece": 0.24569246704435888
+     },
+     "Equation (1)": {
+      "auc": 0.690496876022244,
+      "ap": 0.3614749630506398,
+      "brier": 0.2612411350233591,
+      "ece": 0.24946388910163128,
+      "tpr_val5": 0.4896957801766438,
+      "fpr_val5": 0.2465
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6898514556754989,
+      "ap": 0.3528904170804312,
+      "brier": 0.2656514203339325,
+      "ece": 0.2492054213245617
+     },
+     "Learned fusion": {
+      "auc": 0.679709371933268,
+      "ap": 0.3469007609276506,
+      "brier": 0.27121616974286056,
+      "ece": 0.2514473465213608,
+      "tpr_val5": 0.4916584887144259,
+      "fpr_val5": 0.2589
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.8087234624622996,
+     "logit p_XGB": 0.3109694693560527,
+     "homoglyph": 0.0,
+     "close_typo": 0.2593055549220125,
+     "brand_in_sub": 0.08079161956576905,
+     "brand_in_label": 0.1385225369471403,
+     "same_label_other_tld": -0.31408313438847313,
+     "brand_in_path": -0.13244484994560657,
+     "hosting": 2.75873207483886,
+     "shortener": 0.0,
+     "trusted": -0.25208246795733363
+    },
+    "intercept": 0.04244346088820597
+   }
+  },
+  "T2_45": {
+   "n_train": 13981,
+   "n_val": 1978,
+   "n_test": 4041,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8071519795657727,
+     "accuracy": 0.8131650581539223,
+     "auc": 0.9001498854898393
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 60,
+     "label": 1,
+     "positive_rate_t05": 0.7333333333333333,
+     "positive_rate_val5fpr": 0.7
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5703333333333334,
+     "positive_rate_val5fpr": 0.373
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.10533333333333333,
+     "positive_rate_val5fpr": 0.048
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.09933333333333333,
+     "positive_rate_val5fpr": 0.033
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.529,
+     "positive_rate_val5fpr": 0.311
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.6866666666666666,
+     "positive_rate_val5fpr": 0.4593333333333333
+    }
+   },
+   "val5fpr_threshold": 0.7146554807171879
+  },
+  "T3_45": {
+   "n_train": 13993,
+   "n_val": 1975,
+   "n_test": 4032,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9338677354709419,
+     "accuracy": 0.9345238095238095,
+     "auc": 0.9838135688528709
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 66,
+     "label": 1,
+     "positive_rate_t05": 0.5454545454545454,
+     "positive_rate_val5fpr": 0.5
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.703,
+     "positive_rate_val5fpr": 0.6893333333333334
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.23366666666666666,
+     "positive_rate_val5fpr": 0.21766666666666667
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.043333333333333335,
+     "positive_rate_val5fpr": 0.04033333333333333
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.5323767853664243,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9838135688528709,
+      "ap": 0.985794243701233,
+      "brier": 0.04856808718457283,
+      "ece": 0.01028718534062947
+     },
+     "Equation (1)": {
+      "auc": 0.9823012127149642,
+      "ap": 0.9829599152714653,
+      "brier": 0.04932859623015873,
+      "ece": 0.010508432539682498,
+      "tpr_val5": 0.9079784630445423,
+      "fpr_val5": 0.03619909502262444
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9815019070871192,
+      "ap": 0.980177126384566,
+      "brier": 0.05039307913398955,
+      "ece": 0.01688635410942575
+     },
+     "Learned fusion": {
+      "auc": 0.9838275960760196,
+      "ap": 0.9858277217881826,
+      "brier": 0.048539668136832526,
+      "ece": 0.010864077150067944,
+      "tpr_val5": 0.9118942731277533,
+      "fpr_val5": 0.042232277526395176
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5987947977821264,
+      "ap": 0.32314462018064294,
+      "brier": 0.4019089098528488,
+      "ece": 0.36307292667742974
+     },
+     "Equation (1)": {
+      "auc": 0.6032486953685584,
+      "ap": 0.2691018552922991,
+      "brier": 0.4010305908464718,
+      "ece": 0.36316011020970457,
+      "tpr_val5": 0.690150032615786,
+      "fpr_val5": 0.4761
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5954534735812134,
+      "ap": 0.2626769710109373,
+      "brier": 0.4039509014238089,
+      "ece": 0.374195826973092
+     },
+     "Learned fusion": {
+      "auc": 0.6004851598173516,
+      "ap": 0.32882857907817437,
+      "brier": 0.40712828787902866,
+      "ece": 0.3737389262319938,
+      "tpr_val5": 0.7028701891715591,
+      "fpr_val5": 0.4872
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.8660984875306884,
+     "logit p_XGB": 0.22809213137165296,
+     "homoglyph": 0.0,
+     "close_typo": 0.059772716068009164,
+     "brand_in_sub": 1.1757378963138803,
+     "brand_in_label": -0.27315663642771865,
+     "same_label_other_tld": 0.0,
+     "brand_in_path": -0.31083754784960665,
+     "hosting": 0.006636960685376317,
+     "shortener": 0.0,
+     "trusted": -0.28982918352417564
+    },
+    "intercept": 0.1624974259256912
+   }
+  },
+  "T1_46": {
+   "n_train": 14020,
+   "n_val": 1974,
+   "n_test": 4006,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8254876462938882,
+     "accuracy": 0.8325012481278082,
+     "auc": 0.9121148197556863,
+     "ap": 0.9254110181978896
+    },
+    "XGBoost": {
+     "f1": 0.8215488215488216,
+     "accuracy": 0.828007988017973,
+     "auc": 0.9112702049508861,
+     "ap": 0.9248091042045021
+    },
+    "Soft vote": {
+     "f1": 0.8267838676318511,
+     "accuracy": 0.8327508736894658,
+     "auc": 0.9126730357377872,
+     "ap": 0.9260498302889166
+    },
+    "LightGBM": {
+     "f1": 0.8261431154740377,
+     "accuracy": 0.8320019970044933,
+     "auc": 0.9074926817498394,
+     "ap": 0.9228327272865982
+    },
+    "Random Forest": {
+     "f1": 0.8074974670719351,
+     "accuracy": 0.8102845731402896,
+     "auc": 0.8949748846428416,
+     "ap": 0.9082337222778836
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 54,
+     "label": 1,
+     "positive_rate_t05": 0.8703703703703703,
+     "positive_rate_val5fpr": 0.7407407407407407
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6313333333333333,
+     "positive_rate_val5fpr": 0.436
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.25166666666666665,
+     "positive_rate_val5fpr": 0.152
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.43633333333333335,
+     "positive_rate_val5fpr": 0.23633333333333334
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.369,
+     "positive_rate_val5fpr": 0.226
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.5103333333333333,
+     "positive_rate_val5fpr": 0.3403333333333333
+    }
+   },
+   "val5fpr_threshold": 0.6782607699138896,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9126730357377872,
+      "ap": 0.9260498302889166,
+      "brier": 0.11815381857586786,
+      "ece": 0.020708378150628995
+     },
+     "Equation (1)": {
+      "auc": 0.9106131576953296,
+      "ap": 0.9202844234609321,
+      "brier": 0.11903070394408387,
+      "ece": 0.01924113829256117,
+      "tpr_val5": 0.6564051638530288,
+      "fpr_val5": 0.043674698795180725
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.909416339638594,
+      "ap": 0.9124010963816388,
+      "brier": 0.11906450888523429,
+      "ece": 0.011061685776119835
+     },
+     "Learned fusion": {
+      "auc": 0.9127782231208847,
+      "ap": 0.9261208760322315,
+      "brier": 0.11787627971068011,
+      "ece": 0.009588499798623897,
+      "tpr_val5": 0.6772591857000994,
+      "fpr_val5": 0.05120481927710843
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6593273248199083,
+      "ap": 0.3352722047534814,
+      "brier": 0.26534418103722296,
+      "ece": 0.24249210466648827
+     },
+     "Equation (1)": {
+      "auc": 0.6685289947609692,
+      "ap": 0.3471724682224914,
+      "brier": 0.26426192737858123,
+      "ece": 0.24529952504979316,
+      "tpr_val5": 0.42730844793713163,
+      "fpr_val5": 0.2191
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.66723922724296,
+      "ap": 0.34263499800414615,
+      "brier": 0.2623845175876698,
+      "ece": 0.23463536826725606
+     },
+     "Learned fusion": {
+      "auc": 0.6580853798297315,
+      "ap": 0.33529329132813934,
+      "brier": 0.26848296657344767,
+      "ece": 0.23995492617708072,
+      "tpr_val5": 0.45579567779960706,
+      "fpr_val5": 0.2517
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.70845765610079,
+     "logit p_XGB": 0.3749996860729806,
+     "homoglyph": 0.0008650305623319477,
+     "close_typo": -0.7243121817144766,
+     "brand_in_sub": 0.28602939888184087,
+     "brand_in_label": -0.12345730750397176,
+     "same_label_other_tld": -0.530155891266792,
+     "brand_in_path": -0.07197380807971913,
+     "hosting": 0.393315280085772,
+     "shortener": 0.0,
+     "trusted": -0.547956138482937
+    },
+    "intercept": -0.008261143801752134
+   }
+  },
+  "T2_46": {
+   "n_train": 13850,
+   "n_val": 2018,
+   "n_test": 4132,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.822655048692978,
+     "accuracy": 0.8325266214908035,
+     "auc": 0.9102380550127742
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 52,
+     "label": 1,
+     "positive_rate_t05": 0.7115384615384616,
+     "positive_rate_val5fpr": 0.6538461538461539
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5666666666666667,
+     "positive_rate_val5fpr": 0.3476666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.10866666666666666,
+     "positive_rate_val5fpr": 0.045
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.099,
+     "positive_rate_val5fpr": 0.03166666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.499,
+     "positive_rate_val5fpr": 0.274
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.6513333333333333,
+     "positive_rate_val5fpr": 0.39466666666666667
+    }
+   },
+   "val5fpr_threshold": 0.7363880496177879
+  },
+  "T3_46": {
+   "n_train": 14099,
+   "n_val": 1882,
+   "n_test": 4019,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9367276322293623,
+     "accuracy": 0.9363025628265738,
+     "auc": 0.9842545022170477
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 76,
+     "label": 1,
+     "positive_rate_t05": 0.5657894736842105,
+     "positive_rate_val5fpr": 0.631578947368421
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7143333333333334,
+     "positive_rate_val5fpr": 0.7446666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.27666666666666667,
+     "positive_rate_val5fpr": 0.326
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.06266666666666666,
+     "positive_rate_val5fpr": 0.07566666666666666
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.41961665470386716,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9842545022170477,
+      "ap": 0.9863011418158335,
+      "brier": 0.04715562416962878,
+      "ece": 0.0068458242755224325
+     },
+     "Equation (1)": {
+      "auc": 0.984929648988085,
+      "ap": 0.9864753957904251,
+      "brier": 0.04613483453595422,
+      "ece": 0.00964667827817865,
+      "tpr_val5": 0.9427592954990215,
+      "fpr_val5": 0.07240506329113924
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9827633827937279,
+      "ap": 0.979671100918082,
+      "brier": 0.04887040584823556,
+      "ece": 0.023301877226116527
+     },
+     "Learned fusion": {
+      "auc": 0.9842128861254922,
+      "ap": 0.9861771650850287,
+      "brier": 0.048860010613805654,
+      "ece": 0.02110909999195429,
+      "tpr_val5": 0.9442270058708415,
+      "fpr_val5": 0.0749367088607595
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5813700910273082,
+      "ap": 0.28348725066032054,
+      "brier": 0.4100246062111363,
+      "ece": 0.37495159429289926
+     },
+     "Equation (1)": {
+      "auc": 0.5863876788036411,
+      "ap": 0.2559238653308366,
+      "brier": 0.4093123432242276,
+      "ece": 0.3760033649434078,
+      "tpr_val5": 0.7486996098829649,
+      "fpr_val5": 0.5207
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5970972204161248,
+      "ap": 0.26979062083662086,
+      "brier": 0.4211051775630653,
+      "ece": 0.3959911927352716
+     },
+     "Learned fusion": {
+      "auc": 0.5793132802340702,
+      "ap": 0.285134729911645,
+      "brier": 0.4209085308159931,
+      "ece": 0.39656980238226147,
+      "tpr_val5": 0.7480494148244473,
+      "fpr_val5": 0.5249
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.4954341208814792,
+     "logit p_XGB": 0.6512056790949589,
+     "homoglyph": 0.0,
+     "close_typo": 0.031996636402207436,
+     "brand_in_sub": 0.05242368848554586,
+     "brand_in_label": 0.8713540079420256,
+     "same_label_other_tld": 0.7768908250785098,
+     "brand_in_path": 0.5263923814792094,
+     "hosting": 0.04454013201604652,
+     "shortener": 0.0,
+     "trusted": 2.4890652481896476
+    },
+    "intercept": 0.3747522019232117
+   }
+  },
+  "T1_47": {
+   "n_train": 13897,
+   "n_val": 2072,
+   "n_test": 4031,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8106680749933984,
+     "accuracy": 0.8221285040932771,
+     "auc": 0.9066802261288966,
+     "ap": 0.9218880136248999
+    },
+    "XGBoost": {
+     "f1": 0.805014670578821,
+     "accuracy": 0.8186554204911932,
+     "auc": 0.9047141287233131,
+     "ap": 0.9204183306385837
+    },
+    "Soft vote": {
+     "f1": 0.8111405835543767,
+     "accuracy": 0.8233688910940213,
+     "auc": 0.9069522523773371,
+     "ap": 0.9222374850868655
+    },
+    "LightGBM": {
+     "f1": 0.8084994753410283,
+     "accuracy": 0.8189034978913421,
+     "auc": 0.9049397504940784,
+     "ap": 0.9205568230242809
+    },
+    "Random Forest": {
+     "f1": 0.805505063619839,
+     "accuracy": 0.814190027288514,
+     "auc": 0.8957284001311636,
+     "ap": 0.9080617218768242
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 55,
+     "label": 1,
+     "positive_rate_t05": 0.8545454545454545,
+     "positive_rate_val5fpr": 0.7818181818181819
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6133333333333333,
+     "positive_rate_val5fpr": 0.428
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.25233333333333335,
+     "positive_rate_val5fpr": 0.157
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.4196666666666667,
+     "positive_rate_val5fpr": 0.21133333333333335
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.313,
+     "positive_rate_val5fpr": 0.219
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.4723333333333333,
+     "positive_rate_val5fpr": 0.342
+    }
+   },
+   "val5fpr_threshold": 0.6847240872295528,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9069522523773371,
+      "ap": 0.9222374850868655,
+      "brier": 0.1223148393122443,
+      "ece": 0.017557126266794204
+     },
+     "Equation (1)": {
+      "auc": 0.9060127155654158,
+      "ap": 0.9181883280048028,
+      "brier": 0.12237023071198214,
+      "ece": 0.012999255767799534,
+      "tpr_val5": 0.6393685249136655,
+      "fpr_val5": 0.04091816367265469
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9045032776085716,
+      "ap": 0.9095124056895878,
+      "brier": 0.12319607346350811,
+      "ece": 0.01244849387429205
+     },
+     "Learned fusion": {
+      "auc": 0.9069709618749674,
+      "ap": 0.9220839256502444,
+      "brier": 0.12212544079626715,
+      "ece": 0.012319389806544305,
+      "tpr_val5": 0.6408485446472619,
+      "fpr_val5": 0.04141716566866267
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6605232896890345,
+      "ap": 0.3408024351537199,
+      "brier": 0.2634024002593536,
+      "ece": 0.23437271982225755
+     },
+     "Equation (1)": {
+      "auc": 0.6698102618657937,
+      "ap": 0.350075815748716,
+      "brier": 0.2623137571811566,
+      "ece": 0.23773649942550748,
+      "tpr_val5": 0.43338788870703765,
+      "fpr_val5": 0.2299
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6683205891980359,
+      "ap": 0.3403580958427397,
+      "brier": 0.2763740281926117,
+      "ece": 0.2660637380294082
+     },
+     "Learned fusion": {
+      "auc": 0.6635300327332243,
+      "ap": 0.3452134965323332,
+      "brier": 0.2784803441667315,
+      "ece": 0.26130481674462214,
+      "tpr_val5": 0.4402618657937807,
+      "fpr_val5": 0.2351
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.38988603095633495,
+     "logit p_XGB": 0.6785384803877025,
+     "homoglyph": 0.0,
+     "close_typo": -0.25960713146848713,
+     "brand_in_sub": 0.03458884669677784,
+     "brand_in_label": -0.02354087121233693,
+     "same_label_other_tld": 0.08263600902187253,
+     "brand_in_path": 0.2463799476139832,
+     "hosting": 0.8276237393986212,
+     "shortener": 0.0,
+     "trusted": 1.1769427253382245
+    },
+    "intercept": 0.17403133157403933
+   }
+  },
+  "T2_47": {
+   "n_train": 14064,
+   "n_val": 1930,
+   "n_test": 4006,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8127282211789254,
+     "accuracy": 0.8207688467299051,
+     "auc": 0.9050359685331419
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 50,
+     "label": 1,
+     "positive_rate_t05": 0.7,
+     "positive_rate_val5fpr": 0.64
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5446666666666666,
+     "positive_rate_val5fpr": 0.39
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.106,
+     "positive_rate_val5fpr": 0.05433333333333333
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.094,
+     "positive_rate_val5fpr": 0.03133333333333333
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.478,
+     "positive_rate_val5fpr": 0.32
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.6656666666666666,
+     "positive_rate_val5fpr": 0.476
+    }
+   },
+   "val5fpr_threshold": 0.6866150467046546
+  },
+  "T3_47": {
+   "n_train": 13961,
+   "n_val": 2101,
+   "n_test": 3938,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9384309831181727,
+     "accuracy": 0.9370238699847638,
+     "auc": 0.9844087200795958
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 42,
+     "label": 1,
+     "positive_rate_t05": 0.5,
+     "positive_rate_val5fpr": 0.47619047619047616
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7166666666666667,
+     "positive_rate_val5fpr": 0.7026666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.23233333333333334,
+     "positive_rate_val5fpr": 0.20433333333333334
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.04933333333333333,
+     "positive_rate_val5fpr": 0.03866666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.5486487278186859,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9844087200795958,
+      "ap": 0.9874546018288669,
+      "brier": 0.04655113415615723,
+      "ece": 0.010843676523197524
+     },
+     "Equation (1)": {
+      "auc": 0.9847670660661336,
+      "ap": 0.9873886646644872,
+      "brier": 0.04585708481462671,
+      "ece": 0.009903504316912115,
+      "tpr_val5": 0.9111761835041484,
+      "fpr_val5": 0.03811540497617787
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.984307442771216,
+      "ap": 0.9853634512004484,
+      "brier": 0.046681676360990916,
+      "ece": 0.013863148271548456
+     },
+     "Learned fusion": {
+      "auc": 0.984683873991393,
+      "ap": 0.9876935967156266,
+      "brier": 0.045951408794552596,
+      "ece": 0.010912591730676062,
+      "tpr_val5": 0.9097120546608102,
+      "fpr_val5": 0.037586024351508734
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6002413872452333,
+      "ap": 0.32174178967696054,
+      "brier": 0.40126509950513517,
+      "ece": 0.36663097347979123
+     },
+     "Equation (1)": {
+      "auc": 0.5968121794871795,
+      "ap": 0.25918790969879996,
+      "brier": 0.4011725425548229,
+      "ece": 0.36773731022849254,
+      "tpr_val5": 0.6998685075608152,
+      "fpr_val5": 0.4706
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5959978961209731,
+      "ap": 0.26090075815254826,
+      "brier": 0.4028168463272606,
+      "ece": 0.37489540419716816
+     },
+     "Learned fusion": {
+      "auc": 0.6098732741617356,
+      "ap": 0.3431829540506319,
+      "brier": 0.4034878199184076,
+      "ece": 0.3721179547678019,
+      "tpr_val5": 0.6975673898750822,
+      "fpr_val5": 0.4738
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.6110006171370065,
+     "logit p_XGB": 0.43037812452436913,
+     "homoglyph": 0.0,
+     "close_typo": 1.231171656899827,
+     "brand_in_sub": 0.4212607769951247,
+     "brand_in_label": 0.5108408400033236,
+     "same_label_other_tld": 0.36234164303854516,
+     "brand_in_path": 0.8471165148205094,
+     "hosting": -0.12322651998568611,
+     "shortener": 0.0,
+     "trusted": -0.9405065000587347
+    },
+    "intercept": 0.010751734331589026
+   }
+  },
+  "T1_48": {
+   "n_train": 13989,
+   "n_val": 1999,
+   "n_test": 4012,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8056797265316855,
+     "accuracy": 0.81580259222333,
+     "auc": 0.8998270828342312,
+     "ap": 0.9155680090809638
+    },
+    "XGBoost": {
+     "f1": 0.8035667453448728,
+     "accuracy": 0.8133100697906281,
+     "auc": 0.8979382398931184,
+     "ap": 0.9143274335873457
+    },
+    "Soft vote": {
+     "f1": 0.8075412411626081,
+     "accuracy": 0.8167996011964108,
+     "auc": 0.8999287257212668,
+     "ap": 0.9159224797052196
+    },
+    "LightGBM": {
+     "f1": 0.8031168831168831,
+     "accuracy": 0.8110667996011964,
+     "auc": 0.8948969057817655,
+     "ap": 0.9125610090949825
+    },
+    "Random Forest": {
+     "f1": 0.8007199794291592,
+     "accuracy": 0.8068295114656032,
+     "auc": 0.8833905084927727,
+     "ap": 0.8953472138207154
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 58,
+     "label": 1,
+     "positive_rate_t05": 0.8620689655172413,
+     "positive_rate_val5fpr": 0.7241379310344828
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6013333333333334,
+     "positive_rate_val5fpr": 0.38233333333333336
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.255,
+     "positive_rate_val5fpr": 0.148
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.4216666666666667,
+     "positive_rate_val5fpr": 0.19233333333333333
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.379,
+     "positive_rate_val5fpr": 0.236
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.5243333333333333,
+     "positive_rate_val5fpr": 0.3423333333333333
+    }
+   },
+   "val5fpr_threshold": 0.7110422083977249,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.8999287257212668,
+      "ap": 0.9159224797052196,
+      "brier": 0.12679527193739482,
+      "ece": 0.016341399270859935
+     },
+     "Equation (1)": {
+      "auc": 0.8995151957358697,
+      "ap": 0.9138249616220555,
+      "brier": 0.12678614157527418,
+      "ece": 0.012093718843469574,
+      "tpr_val5": 0.6323092170465807,
+      "fpr_val5": 0.04563691073219659
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.8981866312515346,
+      "ap": 0.9035395792255887,
+      "brier": 0.127104841272898,
+      "ece": 0.013256521751888711
+     },
+     "Learned fusion": {
+      "auc": 0.8983715268700055,
+      "ap": 0.9146600413621349,
+      "brier": 0.12765814944802342,
+      "ece": 0.02038346508532822,
+      "tpr_val5": 0.6323092170465807,
+      "fpr_val5": 0.047642928786359076
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6426122302158274,
+      "ap": 0.3184368178798316,
+      "brier": 0.27468292243470144,
+      "ece": 0.2437106894031232
+     },
+     "Equation (1)": {
+      "auc": 0.6535085676913016,
+      "ap": 0.3340569372740064,
+      "brier": 0.2722141522438352,
+      "ece": 0.24622300505437278,
+      "tpr_val5": 0.4025506867233486,
+      "fpr_val5": 0.2244
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6521579954218443,
+      "ap": 0.32358846532581353,
+      "brier": 0.2777383144517363,
+      "ece": 0.2616597064215865
+     },
+     "Learned fusion": {
+      "auc": 0.6516259319816874,
+      "ap": 0.3271941966193431,
+      "brier": 0.2814895939429933,
+      "ece": 0.26259207575809285,
+      "tpr_val5": 0.41399607586657944,
+      "fpr_val5": 0.2307
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.28389104739871657,
+     "logit p_XGB": 0.7144892181867031,
+     "homoglyph": 0.0,
+     "close_typo": -0.409479521500963,
+     "brand_in_sub": 0.3234479405747221,
+     "brand_in_label": 0.517970359409838,
+     "same_label_other_tld": -0.7704347959097924,
+     "brand_in_path": 0.5214720769803675,
+     "hosting": 0.7150491623207171,
+     "shortener": -0.3190768178715919,
+     "trusted": -0.31985619275413657
+    },
+    "intercept": 0.08981410985944831
+   }
+  },
+  "T2_48": {
+   "n_train": 13912,
+   "n_val": 1993,
+   "n_test": 4095,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8269089123496195,
+     "accuracy": 0.8278388278388278,
+     "auc": 0.9069160398056731
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 42,
+     "label": 1,
+     "positive_rate_t05": 0.6904761904761905,
+     "positive_rate_val5fpr": 0.5238095238095238
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5516666666666666,
+     "positive_rate_val5fpr": 0.32666666666666666
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.09933333333333333,
+     "positive_rate_val5fpr": 0.03933333333333333
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.083,
+     "positive_rate_val5fpr": 0.016
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.561,
+     "positive_rate_val5fpr": 0.271
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.712,
+     "positive_rate_val5fpr": 0.3873333333333333
+    }
+   },
+   "val5fpr_threshold": 0.7494041961305205
+  },
+  "T3_48": {
+   "n_train": 14008,
+   "n_val": 2001,
+   "n_test": 3991,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9306777030522504,
+     "accuracy": 0.9328489100476071,
+     "auc": 0.9836884387006636
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 42,
+     "label": 1,
+     "positive_rate_t05": 0.5476190476190477,
+     "positive_rate_val5fpr": 0.6428571428571429
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7236666666666667,
+     "positive_rate_val5fpr": 0.7706666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.2693333333333333,
+     "positive_rate_val5fpr": 0.364
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.051,
+     "positive_rate_val5fpr": 0.08166666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.36894832078615053,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9836884387006636,
+      "ap": 0.9847959906722893,
+      "brier": 0.04903789299346092,
+      "ece": 0.012243845628376713
+     },
+     "Equation (1)": {
+      "auc": 0.9840095789243561,
+      "ap": 0.9843680432137907,
+      "brier": 0.0483137058381358,
+      "ece": 0.011490854422450486,
+      "tpr_val5": 0.9409044193216856,
+      "fpr_val5": 0.08948655256723716
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9830699045374249,
+      "ap": 0.9809380825723841,
+      "brier": 0.05222330634373698,
+      "ece": 0.02806062530798605
+     },
+     "Learned fusion": {
+      "auc": 0.9838567985988436,
+      "ap": 0.9849649691527056,
+      "brier": 0.05047897596227983,
+      "ece": 0.020646240151149617,
+      "tpr_val5": 0.9424460431654677,
+      "fpr_val5": 0.08850855745721271
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5927949211045365,
+      "ap": 0.3122234328851031,
+      "brier": 0.4068940383846296,
+      "ece": 0.37637418011776885
+     },
+     "Equation (1)": {
+      "auc": 0.5925573471400394,
+      "ap": 0.25766854423186325,
+      "brier": 0.40611663088483363,
+      "ece": 0.37624367428308547,
+      "tpr_val5": 0.7669296515450361,
+      "fpr_val5": 0.5292
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5937846318211704,
+      "ap": 0.2625668945550753,
+      "brier": 0.4154056910513525,
+      "ece": 0.39793509232950064
+     },
+     "Learned fusion": {
+      "auc": 0.5910808842866535,
+      "ap": 0.30503359215573644,
+      "brier": 0.4157717490611309,
+      "ece": 0.39290338783900225,
+      "tpr_val5": 0.7675871137409599,
+      "fpr_val5": 0.5322
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.7378544256869022,
+     "logit p_XGB": 0.4329758687895519,
+     "homoglyph": 0.0,
+     "close_typo": 0.009312946702866325,
+     "brand_in_sub": 0.019439759043664996,
+     "brand_in_label": 1.019216617984709,
+     "same_label_other_tld": 0.029196537106772398,
+     "brand_in_path": -0.4116814798579957,
+     "hosting": 0.0015069399690575416,
+     "shortener": 0.0,
+     "trusted": -0.07510344708012963
+    },
+    "intercept": 0.3345553788651847
+   }
+  },
+  "T1_49": {
+   "n_train": 13981,
+   "n_val": 2039,
+   "n_test": 3980,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8254980079681274,
+     "accuracy": 0.8349246231155779,
+     "auc": 0.9125482349000797,
+     "ap": 0.924271908459255
+    },
+    "XGBoost": {
+     "f1": 0.8243496916063288,
+     "accuracy": 0.835427135678392,
+     "auc": 0.9113289910030561,
+     "ap": 0.9235964678064253
+    },
+    "Soft vote": {
+     "f1": 0.8231837606837606,
+     "accuracy": 0.8336683417085428,
+     "auc": 0.9129048896302638,
+     "ap": 0.9249052183189788
+    },
+    "LightGBM": {
+     "f1": 0.8197504645606584,
+     "accuracy": 0.8293969849246231,
+     "auc": 0.9086793393602594,
+     "ap": 0.9213568944360847
+    },
+    "Random Forest": {
+     "f1": 0.8184679958027282,
+     "accuracy": 0.8261306532663316,
+     "auc": 0.8991171027309598,
+     "ap": 0.9106474430165251
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 45,
+     "label": 1,
+     "positive_rate_t05": 0.8,
+     "positive_rate_val5fpr": 0.6888888888888889
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6153333333333333,
+     "positive_rate_val5fpr": 0.42633333333333334
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.24733333333333332,
+     "positive_rate_val5fpr": 0.14833333333333334
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.42866666666666664,
+     "positive_rate_val5fpr": 0.226
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.327,
+     "positive_rate_val5fpr": 0.201
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.49566666666666664,
+     "positive_rate_val5fpr": 0.32866666666666666
+    }
+   },
+   "val5fpr_threshold": 0.6851942102962671,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9129048896302638,
+      "ap": 0.9249052183189788,
+      "brier": 0.11719521637958363,
+      "ece": 0.0167899196551461
+     },
+     "Equation (1)": {
+      "auc": 0.913094204587964,
+      "ap": 0.9230063588670754,
+      "brier": 0.11697680904522613,
+      "ece": 0.01886683417085424,
+      "tpr_val5": 0.6688809402146142,
+      "fpr_val5": 0.04893722194760257
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9113293698855598,
+      "ap": 0.9137249624999251,
+      "brier": 0.11870054130423865,
+      "ece": 0.028469737600797598
+     },
+     "Learned fusion": {
+      "auc": 0.9126113819840359,
+      "ap": 0.9245878463834494,
+      "brier": 0.11764247305355315,
+      "ece": 0.022787799036582533,
+      "tpr_val5": 0.6739908022483393,
+      "fpr_val5": 0.049431537320810674
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.663456748768473,
+      "ap": 0.34474061435653186,
+      "brier": 0.26206396474946714,
+      "ece": 0.23748364430286445
+     },
+     "Equation (1)": {
+      "auc": 0.6731940065681444,
+      "ap": 0.35776612362078886,
+      "brier": 0.2606665925642008,
+      "ece": 0.24065848984285168,
+      "tpr_val5": 0.4315270935960591,
+      "fpr_val5": 0.2235
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6714345648604271,
+      "ap": 0.3446990184359259,
+      "brier": 0.2642366603538782,
+      "ece": 0.24829704396670307
+     },
+     "Learned fusion": {
+      "auc": 0.6710127422003285,
+      "ap": 0.35358114861241385,
+      "brier": 0.2661538595592031,
+      "ece": 0.2504722307998887,
+      "tpr_val5": 0.44433497536945815,
+      "fpr_val5": 0.2322
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.39111927815391717,
+     "logit p_XGB": 0.6106120178991327,
+     "homoglyph": 0.0,
+     "close_typo": -0.1471600561276734,
+     "brand_in_sub": 0.4105006474248796,
+     "brand_in_label": -0.3500610210528952,
+     "same_label_other_tld": 0.9875833263824768,
+     "brand_in_path": 0.4474522228361685,
+     "hosting": 0.16267516637721358,
+     "shortener": -0.05733468240901158,
+     "trusted": -0.260817484251485
+    },
+    "intercept": 0.06434740881538883
+   }
+  },
+  "T2_49": {
+   "n_train": 13961,
+   "n_val": 2011,
+   "n_test": 4028,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.7978835978835979,
+     "accuracy": 0.8103277060575969,
+     "auc": 0.8901638313609469
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 55,
+     "label": 1,
+     "positive_rate_t05": 0.7454545454545455,
+     "positive_rate_val5fpr": 0.6181818181818182
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5313333333333333,
+     "positive_rate_val5fpr": 0.3373333333333333
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.09933333333333333,
+     "positive_rate_val5fpr": 0.044
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.08666666666666667,
+     "positive_rate_val5fpr": 0.024666666666666667
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.522,
+     "positive_rate_val5fpr": 0.294
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.6826666666666666,
+     "positive_rate_val5fpr": 0.44233333333333336
+    }
+   },
+   "val5fpr_threshold": 0.7142308463491948
+  },
+  "T3_49": {
+   "n_train": 13960,
+   "n_val": 2137,
+   "n_test": 3903,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9387858775717551,
+     "accuracy": 0.938252626184986,
+     "auc": 0.9839924180694973
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 62,
+     "label": 1,
+     "positive_rate_t05": 0.5806451612903226,
+     "positive_rate_val5fpr": 0.6451612903225806
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7216666666666667,
+     "positive_rate_val5fpr": 0.7556666666666667
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.27166666666666667,
+     "positive_rate_val5fpr": 0.31966666666666665
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.05266666666666667,
+     "positive_rate_val5fpr": 0.07
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.4075691788887419,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9839924180694973,
+      "ap": 0.9858672036271827,
+      "brier": 0.046758582362811635,
+      "ece": 0.007484990077994528
+     },
+     "Equation (1)": {
+      "auc": 0.9842300100920791,
+      "ap": 0.9845853430760538,
+      "brier": 0.04677043300025622,
+      "ece": 0.007030489367153494,
+      "tpr_val5": 0.9406737053795877,
+      "fpr_val5": 0.06896551724137931
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.983346624827355,
+      "ap": 0.9816608580967817,
+      "brier": 0.049075481486775034,
+      "ece": 0.017029447226941077
+     },
+     "Learned fusion": {
+      "auc": 0.9840943370355135,
+      "ap": 0.9859359568078864,
+      "brier": 0.04710518413112137,
+      "ece": 0.012184825051978647,
+      "tpr_val5": 0.9381598793363499,
+      "fpr_val5": 0.06374085684430512
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5939805355976487,
+      "ap": 0.31090014966937596,
+      "brier": 0.406883015989617,
+      "ece": 0.372994730496858
+     },
+     "Equation (1)": {
+      "auc": 0.5927697583278904,
+      "ap": 0.25737782717045443,
+      "brier": 0.40647263053131216,
+      "ece": 0.3726113918236105,
+      "tpr_val5": 0.7573481384715872,
+      "fpr_val5": 0.516
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5929574297844546,
+      "ap": 0.2602379883673335,
+      "brier": 0.415094134877695,
+      "ece": 0.3943365994019619
+     },
+     "Learned fusion": {
+      "auc": 0.5951809438275637,
+      "ap": 0.3131703778637881,
+      "brier": 0.41157756460561734,
+      "ece": 0.3825331473484699,
+      "tpr_val5": 0.747550620509471,
+      "fpr_val5": 0.5118
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.4486608135286126,
+     "logit p_XGB": 0.5652887674779434,
+     "homoglyph": 0.0,
+     "close_typo": 0.022766632507202143,
+     "brand_in_sub": 0.3318245883468597,
+     "brand_in_label": 0.20801738399138198,
+     "same_label_other_tld": -0.056508961085793376,
+     "brand_in_path": 0.1371280390653676,
+     "hosting": 0.0007376500729605629,
+     "shortener": 0.0,
+     "trusted": -1.1376762390527955
+    },
+    "intercept": 0.3250139383671084
+   }
+  },
+  "T1_50": {
+   "n_train": 14049,
+   "n_val": 1981,
+   "n_test": 3970,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.8114687584527995,
+     "accuracy": 0.8244332493702771,
+     "auc": 0.9051391352945404,
+     "ap": 0.9176464816875651
+    },
+    "XGBoost": {
+     "f1": 0.8167710318540703,
+     "accuracy": 0.8304785894206549,
+     "auc": 0.9052749810895035,
+     "ap": 0.9187389255239838
+    },
+    "Soft vote": {
+     "f1": 0.8133841131664853,
+     "accuracy": 0.8272040302267003,
+     "auc": 0.9062777007984939,
+     "ap": 0.9191992490743298
+    },
+    "LightGBM": {
+     "f1": 0.8053001622498648,
+     "accuracy": 0.818639798488665,
+     "auc": 0.900660667614794,
+     "ap": 0.9145082274005555
+    },
+    "Random Forest": {
+     "f1": 0.7955711585201188,
+     "accuracy": 0.8093198992443325,
+     "auc": 0.889209628851514,
+     "ap": 0.90407860979511
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 42,
+     "label": 1,
+     "positive_rate_t05": 0.7619047619047619,
+     "positive_rate_val5fpr": 0.7142857142857143
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.6463333333333333,
+     "positive_rate_val5fpr": 0.43233333333333335
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.22366666666666668,
+     "positive_rate_val5fpr": 0.127
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.41633333333333333,
+     "positive_rate_val5fpr": 0.207
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.37,
+     "positive_rate_val5fpr": 0.205
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.533,
+     "positive_rate_val5fpr": 0.3433333333333333
+    }
+   },
+   "val5fpr_threshold": 0.7035813562686188,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9062777007984939,
+      "ap": 0.9191992490743298,
+      "brier": 0.12080622128830017,
+      "ece": 0.011236967797649317
+     },
+     "Equation (1)": {
+      "auc": 0.9055440065470055,
+      "ap": 0.9167489958386594,
+      "brier": 0.12115712846347607,
+      "ece": 0.007052896725440836,
+      "tpr_val5": 0.6476043276661515,
+      "fpr_val5": 0.04238541153277477
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9044423860209344,
+      "ap": 0.9089441404917211,
+      "brier": 0.12278795099519436,
+      "ece": 0.026111712069604835
+     },
+     "Learned fusion": {
+      "auc": 0.9065765615474131,
+      "ap": 0.9194589019711131,
+      "brier": 0.12072260313150507,
+      "ece": 0.015389557802186598,
+      "tpr_val5": 0.6470891293147862,
+      "fpr_val5": 0.041399704287826515
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.6747757725180802,
+      "ap": 0.3507952267930395,
+      "brier": 0.2617946669140147,
+      "ece": 0.24597998923070852
+     },
+     "Equation (1)": {
+      "auc": 0.6845081854043392,
+      "ap": 0.3655681171871989,
+      "brier": 0.26033027143076215,
+      "ece": 0.24799110565864127,
+      "tpr_val5": 0.44148586456278766,
+      "fpr_val5": 0.2166
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6829166995397764,
+      "ap": 0.35522497818630844,
+      "brier": 0.25160705314850323,
+      "ece": 0.23599121619918428
+     },
+     "Learned fusion": {
+      "auc": 0.6797134122287969,
+      "ap": 0.3549023738911723,
+      "brier": 0.25647149145151277,
+      "ece": 0.23657408646669353,
+      "tpr_val5": 0.4418145956607495,
+      "fpr_val5": 0.219
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.3728659397355272,
+     "logit p_XGB": 0.6133372782732289,
+     "homoglyph": 0.004274750831059541,
+     "close_typo": -0.26207283563680056,
+     "brand_in_sub": 0.17525509077556378,
+     "brand_in_label": 0.19610073998950653,
+     "same_label_other_tld": -0.41413608234290916,
+     "brand_in_path": 0.2370338003174473,
+     "hosting": -0.1536311534709886,
+     "shortener": 0.0,
+     "trusted": -0.4440184702614146
+    },
+    "intercept": -0.06669620643318847
+   }
+  },
+  "T2_50": {
+   "n_train": 13909,
+   "n_val": 1998,
+   "n_test": 4093,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.8164927462458641,
+     "accuracy": 0.8238455900317615,
+     "auc": 0.9058981580225522
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 63,
+     "label": 1,
+     "positive_rate_t05": 0.7777777777777778,
+     "positive_rate_val5fpr": 0.6190476190476191
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.546,
+     "positive_rate_val5fpr": 0.321
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.102,
+     "positive_rate_val5fpr": 0.033
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.08866666666666667,
+     "positive_rate_val5fpr": 0.024
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.545,
+     "positive_rate_val5fpr": 0.259
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.721,
+     "positive_rate_val5fpr": 0.3893333333333333
+    }
+   },
+   "val5fpr_threshold": 0.775789723259743
+  },
+  "T3_50": {
+   "n_train": 13826,
+   "n_val": 2004,
+   "n_test": 4170,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9448176583493282,
+     "accuracy": 0.9448441247002398,
+     "auc": 0.986636192691906
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 60,
+     "label": 1,
+     "positive_rate_t05": 0.4166666666666667,
+     "positive_rate_val5fpr": 0.4
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7346666666666667,
+     "positive_rate_val5fpr": 0.72
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.24033333333333334,
+     "positive_rate_val5fpr": 0.21833333333333332
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.04833333333333333,
+     "positive_rate_val5fpr": 0.042666666666666665
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.5317392262100759,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.986636192691906,
+      "ap": 0.9885567910065026,
+      "brier": 0.04224990687920877,
+      "ece": 0.013670798053997065
+     },
+     "Equation (1)": {
+      "auc": 0.987215747320624,
+      "ap": 0.9883409326951296,
+      "brier": 0.04129441247002398,
+      "ece": 0.011671462829736199,
+      "tpr_val5": 0.9252247988641742,
+      "fpr_val5": 0.037919299951385516
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9867681397262726,
+      "ap": 0.9861174221679411,
+      "brier": 0.041796160691128986,
+      "ece": 0.014436953225378392
+     },
+     "Learned fusion": {
+      "auc": 0.9866773758116124,
+      "ap": 0.9886734374539525,
+      "brier": 0.04202606810047964,
+      "ece": 0.01533578266864226,
+      "tpr_val5": 0.9266445811642214,
+      "fpr_val5": 0.03889158969372873
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5992594117647059,
+      "ap": 0.30978021294295144,
+      "brier": 0.39640711076410806,
+      "ece": 0.3600790434274311
+     },
+     "Equation (1)": {
+      "auc": 0.6050765849673203,
+      "ap": 0.2644568247770463,
+      "brier": 0.39499145482388975,
+      "ece": 0.3589525267993875,
+      "tpr_val5": 0.7160130718954248,
+      "fpr_val5": 0.4746
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6008177941176471,
+      "ap": 0.2654363407172765,
+      "brier": 0.398449648329507,
+      "ece": 0.36309312349849926
+     },
+     "Learned fusion": {
+      "auc": 0.6019514052287582,
+      "ap": 0.3141862110804189,
+      "brier": 0.39918500078303937,
+      "ece": 0.36513306200650064,
+      "tpr_val5": 0.7199346405228758,
+      "fpr_val5": 0.4825
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.5825808001076868,
+     "logit p_XGB": 0.4398842448980038,
+     "homoglyph": 0.0,
+     "close_typo": 0.028166379162936368,
+     "brand_in_sub": 0.5825955373225595,
+     "brand_in_label": -0.9551724148333257,
+     "same_label_other_tld": -0.7863526942743065,
+     "brand_in_path": -0.12401031327749704,
+     "hosting": 0.0,
+     "shortener": 0.0,
+     "trusted": -1.3221962680380428
+    },
+    "intercept": 0.11906011926461053
+   }
+  },
+  "T1_51": {
+   "n_train": 14120,
+   "n_val": 1979,
+   "n_test": 3901,
+   "in_dist": {
+    "CatBoost": {
+     "f1": 0.814835471277189,
+     "accuracy": 0.8297872340425532,
+     "auc": 0.9099323168753923,
+     "ap": 0.9194843730779861
+    },
+    "XGBoost": {
+     "f1": 0.8136350936015647,
+     "accuracy": 0.8290182004614202,
+     "auc": 0.9088231329483177,
+     "ap": 0.918268572225137
+    },
+    "Soft vote": {
+     "f1": 0.8127802690582959,
+     "accuracy": 0.8287618559343758,
+     "auc": 0.9105583884107787,
+     "ap": 0.9199354584785678
+    },
+    "LightGBM": {
+     "f1": 0.8034473172087852,
+     "accuracy": 0.8187644193796463,
+     "auc": 0.901959646030001,
+     "ap": 0.9118894336885324
+    },
+    "Random Forest": {
+     "f1": 0.8082417582417583,
+     "accuracy": 0.8210715201230454,
+     "auc": 0.8906462595779994,
+     "ap": 0.8964267810307854
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 47,
+     "label": 1,
+     "positive_rate_t05": 0.8085106382978723,
+     "positive_rate_val5fpr": 0.7659574468085106
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.625,
+     "positive_rate_val5fpr": 0.43566666666666665
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.24166666666666667,
+     "positive_rate_val5fpr": 0.13133333333333333
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.44233333333333336,
+     "positive_rate_val5fpr": 0.19966666666666666
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.346,
+     "positive_rate_val5fpr": 0.225
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.5026666666666667,
+     "positive_rate_val5fpr": 0.343
+    }
+   },
+   "val5fpr_threshold": 0.6848924105341827,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9105583884107787,
+      "ap": 0.9199354584785678,
+      "brier": 0.11807744641962033,
+      "ece": 0.020888233543371267
+     },
+     "Equation (1)": {
+      "auc": 0.9091205037638009,
+      "ap": 0.9152643955916497,
+      "brier": 0.11884724429633428,
+      "ece": 0.02188413227377599,
+      "tpr_val5": 0.6501068376068376,
+      "fpr_val5": 0.04238541153277477
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9069074014398065,
+      "ap": 0.9057579015014936,
+      "brier": 0.12056613806910473,
+      "ece": 0.022717747147482464
+     },
+     "Learned fusion": {
+      "auc": 0.9105889284856756,
+      "ap": 0.9198459214369099,
+      "brier": 0.11807121007437299,
+      "ece": 0.017770200160289674,
+      "tpr_val5": 0.6543803418803419,
+      "fpr_val5": 0.04435682602267127
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.673791975713817,
+      "ap": 0.3419421479499445,
+      "brier": 0.2582260967176121,
+      "ece": 0.2364217655325483
+     },
+     "Equation (1)": {
+      "auc": 0.6835638168690515,
+      "ap": 0.35615668357425656,
+      "brier": 0.25679134666973247,
+      "ece": 0.23960680616233618,
+      "tpr_val5": 0.4223826714801444,
+      "fpr_val5": 0.2056
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.6825433377092222,
+      "ap": 0.3495835471825631,
+      "brier": 0.24830766934455212,
+      "ece": 0.21996818656494935
+     },
+     "Learned fusion": {
+      "auc": 0.6813899409255004,
+      "ap": 0.35023315411608147,
+      "brier": 0.24984675436270545,
+      "ece": 0.2235328738266775,
+      "tpr_val5": 0.43452576304561863,
+      "fpr_val5": 0.2109
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.470567435360406,
+     "logit p_XGB": 0.5142645703026825,
+     "homoglyph": 0.0,
+     "close_typo": 0.7049293746684121,
+     "brand_in_sub": 0.29048128345586194,
+     "brand_in_label": 0.46523949833669476,
+     "same_label_other_tld": 0.13945298029008654,
+     "brand_in_path": 0.3667661820646747,
+     "hosting": 0.1713360257568932,
+     "shortener": 0.0,
+     "trusted": -0.3985809462646774
+    },
+    "intercept": -0.09867203937893697
+   }
+  },
+  "T2_51": {
+   "n_train": 13858,
+   "n_val": 2173,
+   "n_test": 3969,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.7991083867372527,
+     "accuracy": 0.818342151675485,
+     "auc": 0.8951952052194024
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 42,
+     "label": 1,
+     "positive_rate_t05": 0.6904761904761905,
+     "positive_rate_val5fpr": 0.5476190476190477
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.5636666666666666,
+     "positive_rate_val5fpr": 0.38866666666666666
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.09766666666666667,
+     "positive_rate_val5fpr": 0.04733333333333333
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.09166666666666666,
+     "positive_rate_val5fpr": 0.03333333333333333
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 0.471,
+     "positive_rate_val5fpr": 0.301
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.648,
+     "positive_rate_val5fpr": 0.44333333333333336
+    }
+   },
+   "val5fpr_threshold": 0.6981151807749595
+  },
+  "T3_51": {
+   "n_train": 13903,
+   "n_val": 2029,
+   "n_test": 4068,
+   "in_dist": {
+    "Soft vote": {
+     "f1": 0.9283225485316078,
+     "accuracy": 0.9292035398230089,
+     "auc": 0.9813088810853456
+    }
+   },
+   "external": {
+    "OpenPhish (phish)": {
+     "n": 72,
+     "label": 1,
+     "positive_rate_t05": 0.5277777777777778,
+     "positive_rate_val5fpr": 0.5277777777777778
+    },
+    "Sahingoz phishing (phish)": {
+     "n": 3000,
+     "label": 1,
+     "positive_rate_t05": 0.7146666666666667,
+     "positive_rate_val5fpr": 0.697
+    },
+    "Sahingoz legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.22933333333333333,
+     "positive_rate_val5fpr": 0.196
+    },
+    "faizann legitimate, real paths": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 0.05366666666666667,
+     "positive_rate_val5fpr": 0.043333333333333335
+    },
+    "CrUX popular, origin": {
+     "n": 1000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    },
+    "CrUX long tail, origin": {
+     "n": 3000,
+     "label": 0,
+     "positive_rate_t05": 1.0,
+     "positive_rate_val5fpr": 1.0
+    }
+   },
+   "val5fpr_threshold": 0.5585136231841905,
+   "fusion": {
+    "in-distribution test": {
+     "Model only": {
+      "auc": 0.9813088810853456,
+      "ap": 0.9833293649212217,
+      "brier": 0.052289184003941086,
+      "ece": 0.008329415038386412
+     },
+     "Equation (1)": {
+      "auc": 0.9800542740513282,
+      "ap": 0.9807342617216909,
+      "brier": 0.05263940511307767,
+      "ece": 0.009505899705014753,
+      "tpr_val5": 0.9099409448818898,
+      "fpr_val5": 0.05255402750491159
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.9796443302059,
+      "ap": 0.9782234656633112,
+      "brier": 0.053152041494191886,
+      "ece": 0.01380882878432509
+     },
+     "Learned fusion": {
+      "auc": 0.981110435391303,
+      "ap": 0.98315081975831,
+      "brier": 0.052810604925373206,
+      "ece": 0.012269409065565737,
+      "tpr_val5": 0.9143700787401575,
+      "fpr_val5": 0.05451866404715128
+     }
+    },
+    "pooled external": {
+     "Model only": {
+      "auc": 0.5959088053385417,
+      "ap": 0.31039305000254824,
+      "brier": 0.4036516968532729,
+      "ece": 0.37092386419138706
+     },
+     "Equation (1)": {
+      "auc": 0.5932898111979167,
+      "ap": 0.25932055301453283,
+      "brier": 0.4032772184822521,
+      "ece": 0.3710128518971848,
+      "tpr_val5": 0.6953125,
+      "fpr_val5": 0.4715
+     },
+     "Isotonic-calibrated equation": {
+      "auc": 0.5955050455729166,
+      "ap": 0.26248674990382914,
+      "brier": 0.3992446846555693,
+      "ece": 0.3667333261969665
+     },
+     "Learned fusion": {
+      "auc": 0.6000857584635417,
+      "ap": 0.32134516350871783,
+      "brier": 0.4001534049942206,
+      "ece": 0.3659323469432973,
+      "tpr_val5": 0.6988932291666666,
+      "fpr_val5": 0.4781
+     }
+    },
+    "coefficients": {
+     "logit p_Cat": 0.5564688607753077,
+     "logit p_XGB": 0.38859436476520043,
+     "homoglyph": 0.006262259812775851,
+     "close_typo": 0.060228120299600375,
+     "brand_in_sub": 0.2245540014459232,
+     "brand_in_label": 0.5175282595420659,
+     "same_label_other_tld": 0.1455173779100859,
+     "brand_in_path": 0.41823296815255384,
+     "hosting": 1.111055021871941,
+     "shortener": 0.0,
+     "trusted": -0.24700843716074558
+    },
+    "intercept": -0.23438102039299374
+   }
+  }
+ },
+ "corrected_t": {
+  "CatBoost": {
+   "mean_diff": 0.0008533548359834886,
+   "t": 0.701878826152969,
+   "p": 0.5005012298766575,
+   "wins": 7
+  },
+  "XGBoost": {
+   "mean_diff": 0.0018205055392730874,
+   "t": 0.9495673526463784,
+   "p": 0.36713223565160263,
+   "wins": 7
+  },
+  "LightGBM": {
+   "mean_diff": 0.005922439751025421,
+   "t": 2.513364396712692,
+   "p": 0.03312737602846361,
+   "wins": 10
+  },
+  "Random Forest": {
+   "mean_diff": 0.010469817479505327,
+   "t": 2.805143651895824,
+   "p": 0.020539326961269307,
+   "wins": 10
+  }
+ }
+}
