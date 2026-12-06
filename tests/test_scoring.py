@@ -2,6 +2,9 @@
 """Unit tests for the PhishGuard decision layer: the code, Eq. (3) and Algorithm 2 must agree.
 Run:  python test_scoring.py   (no models, no network)"""
 import random
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import phishguard as pg
 
 n = 0

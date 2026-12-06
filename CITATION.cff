@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use PhishGuard, please cite it as below."
+title: "PhishGuard: Explainable multi-modal phishing risk assessment"
+type: software
+license: MIT
+repository-code: "https://github.com/Arockia007-create/phishguard"
+version: "1.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "V"
+    given-names: "Arockia Joshwa"
+    affiliation: "Karunya Institute of Technology and Sciences"
+  - family-names: "Rexie"
+    given-names: "J. A. M."
+    affiliation: "Karunya Institute of Technology and Sciences"
+  - family-names: "Salaja"
+    given-names: "S."
+    affiliation: "Karunya Institute of Technology and Sciences"
+keywords:
+  - phishing detection
+  - explainable AI
+  - CatBoost
+  - XGBoost
+  - SHAP
+  - cybersecurity

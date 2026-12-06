@@ -1,5 +1,11 @@
 # PhishGuard
 
+[![tests](https://github.com/Arockia007-create/phishguard/actions/workflows/tests.yml/badge.svg)](https://github.com/Arockia007-create/phishguard/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Models](https://img.shields.io/badge/models-CatBoost%20%2B%20XGBoost-orange)
+![Explainability](https://img.shields.io/badge/XAI-TreeSHAP-purple)
+
 **Explainable multi-modal phishing risk assessment with CatBoost–XGBoost ensembles**
 
 PhishGuard scores URLs, live websites and e-mails on a 0–100 risk scale and explains every verdict in plain language. It runs entirely on your own computer: no address you check is sent to a third-party service.
@@ -7,7 +13,12 @@ PhishGuard scores URLs, live websites and e-mails on a 0–100 risk scale and ex
 M.Tech (Cyber Security) project, Karunya Institute of Technology and Sciences, Coimbatore, India.
 Authors: Arockia Joshwa V., J. A. M. Rexie, S. Salaja.
 
+![PhishGuard flags a look-alike PayPal address and explains why](docs/dashboard.png)
+
 ## How it works
+
+![PhishGuard pipeline](docs/architecture.svg)
+
 
 | Stage | What it does |
 |---|---|
@@ -97,4 +108,6 @@ Code is released under the MIT License (see `LICENSE`).
 
 ## Citation
 
-A journal manuscript describing this work is in preparation. An earlier version was accepted at PCES 2026 (paper ID 823).
+A journal manuscript describing this work is in preparation. An earlier conference version was submitted to PCES 2026 (paper ID 823).
+
+If you use PhishGuard in your work, please cite it using the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows a **Cite this repository** button on the right of the page).

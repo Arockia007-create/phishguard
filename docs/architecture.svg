@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#46596b"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#1c5d99;stroke-width:1.6;rx:10}
+      .in{fill:#eaf2fb;stroke:#1c5d99;stroke-width:1.6}
+      .out{fill:#fdeceb;stroke:#9b1c31;stroke-width:1.6}
+      .t{font-size:15px;font-weight:600;fill:#12263a;text-anchor:middle}
+      .s{font-size:12px;fill:#46596b;text-anchor:middle}
+      .l{stroke:#46596b;stroke-width:1.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="900" height="400" fill="#f6f8fa" rx="14"/>
+  <text x="450" y="34" class="t" style="font-size:18px">PhishGuard pipeline</text>
+
+  <rect x="30" y="80" width="150" height="70" rx="10" class="in"/>
+  <text x="105" y="110" class="t">URL / website</text>
+  <text x="105" y="130" class="s">dashboard · extension</text>
+  <rect x="30" y="250" width="150" height="70" rx="10" class="in"/>
+  <text x="105" y="280" class="t">E-mail</text>
+  <text x="105" y="300" class="s">.eml or pasted text</text>
+
+  <rect x="230" y="60" width="170" height="110" rx="10" class="box"/>
+  <text x="315" y="90" class="t">Feature extraction</text>
+  <text x="315" y="112" class="s">43 lexical URL features</text>
+  <text x="315" y="130" class="s">look-alike brand check</text>
+  <text x="315" y="148" class="s">punycode / homoglyphs</text>
+
+  <rect x="230" y="230" width="170" height="110" rx="10" class="box"/>
+  <text x="315" y="260" class="t">E-mail analysis</text>
+  <text x="315" y="282" class="s">SPF · DKIM · DMARC</text>
+  <text x="315" y="300" class="s">headers and content</text>
+  <text x="315" y="318" class="s">links → URL model</text>
+
+  <rect x="450" y="40" width="170" height="80" rx="10" class="box"/>
+  <text x="535" y="72" class="t">CatBoost + XGBoost</text>
+  <text x="535" y="94" class="s">soft-vote probability p</text>
+
+  <rect x="450" y="140" width="170" height="80" rx="10" class="box"/>
+  <text x="535" y="172" class="t">Live evidence</text>
+  <text x="535" y="194" class="s">DNS · TLS · RDAP age · page</text>
+
+  <rect x="670" y="90" width="200" height="100" rx="10" class="out"/>
+  <text x="770" y="122" class="t">Risk score 0–100</text>
+  <text x="770" y="144" class="s">R = clip(κ·(100p + min(55, Σe)))</text>
+  <text x="770" y="164" class="s">Low · Medium · High · Critical</text>
+
+  <rect x="670" y="240" width="200" height="80" rx="10" class="out"/>
+  <text x="770" y="272" class="t">Explanations</text>
+  <text x="770" y="294" class="s">TreeSHAP, plain language</text>
+
+  <path class="l" d="M180,115 H230"/>
+  <path class="l" d="M180,285 H230"/>
+  <path class="l" d="M400,100 H450"/>
+  <path class="l" d="M400,130 C425,130 425,180 450,180"/>
+  <path class="l" d="M400,285 C430,285 430,200 450,200"/>
+  <path class="l" d="M620,80 C645,80 645,130 670,130"/>
+  <path class="l" d="M620,180 C645,180 645,150 670,150"/>
+  <path class="l" d="M770,190 V240"/>
+</svg>
