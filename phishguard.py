@@ -143,6 +143,10 @@ BRANDS = [
     ("godaddy", ["godaddy.com"]), ("cloudflare", ["cloudflare.com"]), ("wordpress", ["wordpress.com", "wordpress.org"]),
     ("anthropic", ["anthropic.com", "claude.ai"]), ("openai", ["openai.com", "chatgpt.com"]),
 ]
+# The manuscript's experiments used one further label, the authors' institution, added for local testing (it occurs in 7 of
+# the 1.6 million URLs used). PHISHGUARD_EXPERIMENT_BRANDS=1 restores it so that reproduce.sh rebuilds the published tables exactly.
+if os.environ.get("PHISHGUARD_EXPERIMENT_BRANDS") == "1":
+    BRANDS = [("karunya", ["karunya.edu"])] + BRANDS          # at its original position
 BRAND_DOMAINS = {d for _, ds in BRANDS for d in ds}
 
 SUSPICIOUS_KEYWORDS = [

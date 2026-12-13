@@ -49,6 +49,7 @@ Authors: Arockia Joshwa V., J. A. M. Rexie, Hepzibah A. Christinal.
 Learners trained from scratch perform alike in distribution but differ on independent legitimate sources, and every one of them fails on some source. Use the model as decision support, not for automatic blocking.
 
 ### Changes in v2.0.1
+- Table 4 is now trained with the main protocol (`experiments/rev_G2_shortcut.py`); `reproduce.sh` sets `PHISHGUARD_EXPERIMENT_BRANDS=1` so the tables are rebuilt with the brand list that was evaluated (83 labels).
 - Third-round revision analyses: `experiments/rev_G.py` (construction shortcut, hand-made lists and trusted-domain experiment with CatBoost; group deletion against size-matched random feature sets) and `experiments/rev_H_transformer.py` (character transformer trained to convergence).
 - Hand-labelled audit sheets in `results/manual_audit/` with `experiments/score_manual_audit.py`.
 - The authors' institution, added to the brand list for local testing, has been removed from the released list (82 brands, 94 domains).

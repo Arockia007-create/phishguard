@@ -497,6 +497,9 @@ if FF:
 # ======================= v8 (third round): CatBoost re-runs, size-matched group deletion, drift test, transformer =======================
 GG = J("rev_G.json") if (RES / "rev_G.json").exists() else {}
 HH = J("rev_H.json") if (RES / "rev_H.json").exists() else {}
+if GG and (RES / "rev_G2.json").exists():          # Table 4 with the main protocol (grouped validation split, early stopping)
+    _G2 = J("rev_G2.json")["runs"]
+    for _s in _G2: GG["runs"][_s]["shortcut"] = _G2[_s]["shortcut"]
 if GG:
     sG = [s for s in SEEDS if s in GG["runs"]]; G_ = lambda f_: np.array([f_(GG["runs"][s]) for s in sG])
     # Table 4: construction shortcut with CatBoost
@@ -578,7 +581,15 @@ if EE:
             j = [q.replace("-", " ") for q in qs].index(ln.split(" & ")[0]); ln = ln[:-2] + f" & {fp(pq[j])}\\\\"
         elif ln.startswith("FPR, held-out"): ln = ln[:-2] + " & --\\\\"
         out_.append(ln)
-    t_ = "\n".join(out_).replace("@{}lcccc@{}", "@{}lccccc@{}").replace("& Soft vote\\\\\\cmidrule(lr){2-4}\\cmidrule(l){5-5}", "& Soft vote & \\\\\\cmidrule(lr){2-4}\\cmidrule(lr){5-5}").replace("& Difference & Difference\\\\", "& Difference & Difference & $p$ (Holm)\\\\")
+    import re as _rc
+    out2 = []
+    for ln in out_:
+        if " & " in ln and ln.rstrip().endswith("\\\\") and not ln.startswith(("Test quarter", " & ")):
+            cells = ln.rstrip()[:-2].split(" & "); del cells[4]; ln = " & ".join(cells) + "\\\\"
+        out2.append(ln)
+    t_ = "\n".join(out2).replace("@{}lcccc@{}", "@{}lcccc@{}")
+    t_ = t_.replace(" & \\multicolumn{3}{c}{CatBoost} & Soft vote\\\\\\cmidrule(lr){2-4}\\cmidrule(l){5-5}\n", "")
+    t_ = t_.replace("Test quarter (TPR) & Chronological & Time-mixed & Difference & Difference\\\\", "Test quarter (TPR) & Chronological & Time-mixed & Difference & $p$ (Holm)\\\\")
     w("v7_chrono.tex", t_)
 if HH and len(HH.get("runs", {})) == 10:
     sH = SEEDS; tf = lambda m: np.array([HH["runs"][s]["metrics"][m] for s in sH])
@@ -601,6 +612,10 @@ if (RES / "manual_audit" / "phishing_database_200.csv").exists():
     k, n, u, t = _aud("brand_flags_openphish_200.csv", "impersonates_named_brand (yes/no/unsure)", "no")
     if n:
         lo, hi = wil(n - k, n); NUM.update(au_br_yes=str(n - k), au_br_dec=str(n), au_br_unsure=str(u), au_br_prec=pct((n - k) / n), au_br_ci=f"{100 * lo:.1f}--{100 * hi:.1f}\\%")
+        rows_ = list(csv.DictReader(open(RES / "manual_audit" / "brand_flags_openphish_200.csv"))); col_ = "impersonates_named_brand (yes/no/unsure)"
+        st = [r_[col_].strip().lower() for r_ in rows_ if r_["flag"] in ("close_typo", "homoglyph") and r_[col_].strip().lower() in ("yes", "no")]
+        ks = sum(l_ == "yes" for l_ in st); lo, hi = wil(ks, len(st))
+        NUM.update(au_brs_yes=str(ks), au_brs_n=str(len(st)), au_brs_prec=pct(ks / len(st)), au_brs_ci=f"{100 * lo:.1f}--{100 * hi:.1f}\\%")
 if "r7_ex_eq" in NUM: NUM["r7_ex_delta"] = f"{float(NUM['r7_ex_eq']) - float(NUM['r7_ex_model']):+.3f}"
 import re as _re2
 for k_ in list(NUM):

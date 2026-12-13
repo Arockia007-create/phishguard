@@ -3,6 +3,8 @@
 # Usage: bash reproduce.sh [EXT_DIR]       (CPU only; several hours on two cores; resumable)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"; EXT="${1:-/tmp/ds}"; export EXT PYTHONPATH="$ROOT:$ROOT/experiments"
+# the experiments used the brand list with one extra label (the authors' institution); the released service omits it
+export PHISHGUARD_EXPERIMENT_BRANDS=1
 cd "$ROOT"
 pip install -r requirements-lock.txt
 bash scripts/fetch_data.sh "$EXT"
@@ -23,6 +25,7 @@ python experiments/rev_C_latency.py
 # third-round analyses (CatBoost re-runs, size-matched group deletion, transformer to convergence)
 python experiments/rev_G.py
 python experiments/rev_H_transformer.py
+python experiments/rev_G2_shortcut.py
 # tables (LaTeX + numbers.json) and figures
 python experiments/make_tables.py paper_tables
 python experiments/make_figures.py paper_fig
