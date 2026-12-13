@@ -11,7 +11,7 @@
 PhishGuard scores URLs, live websites and e-mails on a 0–100 risk scale and explains every verdict in plain language. It runs entirely on your own computer: no address you check is sent to a third-party service.
 
 M.Tech (Cyber Security) project, Karunya Institute of Technology and Sciences, Coimbatore, India.
-Authors: Arockia Joshwa V., J. A. M. Rexie, S. Salaja.
+Authors: Arockia Joshwa V., J. A. M. Rexie, Hepzibah A. Christinal.
 
 ![PhishGuard flags a look-alike PayPal address and explains why](docs/dashboard.png)
 
@@ -32,17 +32,34 @@ Authors: Arockia Joshwa V., J. A. M. Rexie, S. Salaja.
 | E-mail branch | SPF/DKIM/DMARC, sender-header and content checks, embedded links scored by the URL model |
 | Delivery | Local Flask service, web dashboard and a Chrome (Manifest V3) extension |
 
-## Key results (ten seeds, domain-grouped splits)
+## Key results (ten seeds, domain-disjoint splits; manuscript v6)
 
 | Measure | Value |
 |---|---|
-| Soft-vote F1 / ROC-AUC | 0.815 / 0.906 |
-| Naive benchmark construction vs. path-neutral test (same domains) | 97.4% → 50.6% accuracy |
-| Recall at a 1% false-positive rate | ≈ 0.51 |
-| E-mail branch ROC-AUC (12,857 phishing / 4,150 legitimate) | 0.82 |
-| Explained verdict on one CPU core | ≈ 6.7 ms |
+| CatBoost (deployed model) F1 / ROC-AUC | 0.814 / 0.905 |
+| Naive construction: own test → path-neutral test → natural test | 97.4% → 50.6% → 47.8% accuracy |
+| Form-matched protocol (host length, suffix, "www." matched) | ROC-AUC 0.906 → 0.759 |
+| False alarms on independent legitimate sources | 24.1–50.7% |
+| OpenPhish URLs first seen Nov. 2026 (≈3,000 per seed) | 78.5% detected (95% CI 77.0–80.0%) |
+| 417,872 time-stamped OpenPhish URLs, Oct. 2024 – Nov. 2026 | 75.5–86.2% per month, no trend |
+| Recall at a 1% false-positive rate | 0.508 |
+| Explained quick verdict (median, service code) | 5.6 ms |
 
-The URL model alone flags 25–51% of independently collected legitimate URLs, so use it as decision support, not for automatic blocking. See the paper for the full analysis and limitations.
+Nine learners (including a soft vote, a character CNN and a character transformer) lead to the same conclusions. Use the model as decision support, not for automatic blocking.
+
+### Changes in v2.0.0
+- The deployed model is CatBoost alone (`PHISHGUARD_STRATEGY=soft_vote` restores the vote), so TreeSHAP explains exactly the shown probability.
+- Only protected brand domains receive the trusted-domain discount (`PHISHGUARD_TRUST_TRAINING_DOMAINS=1` restores the old rule, which hid most phishing on popular domains).
+- Revision experiments: `experiments/rev_A.py` … `rev_D_predictions.py`, tables and figures with `make_tables.py` / `make_figures.py`; raw per-seed predictions in `results/predictions/`; label-audit samples in `results/audit_*.csv`.
+
+### Reproducing the revision
+```bash
+pip install -r requirements-lock.txt        # exact versions (CPU)
+bash scripts/fetch_data.sh /tmp/ds          # pinned sources, hashes checked
+cd experiments
+EXT=/tmp/ds python rev_A.py && EXT=/tmp/ds python rev_B.py && EXT=/tmp/ds python rev_D_predictions.py && EXT=/tmp/ds python rev_C_latency.py
+python make_tables.py ../paper_tables && python make_figures.py ../paper_fig
+```
 
 ## Quick start
 

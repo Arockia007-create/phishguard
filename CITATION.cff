@@ -4,8 +4,8 @@ title: "PhishGuard: Explainable multi-modal phishing risk assessment"
 type: software
 license: MIT
 repository-code: "https://github.com/Arockia007-create/phishguard"
-version: "1.0"
-date-released: "2026-12-05"
+version: "2.0.0"
+date-released: "2026-12-13"
 authors:
   - family-names: "V"
     given-names: "Arockia Joshwa"
@@ -13,8 +13,8 @@ authors:
   - family-names: "Rexie"
     given-names: "J. A. M."
     affiliation: "Karunya Institute of Technology and Sciences"
-  - family-names: "Salaja"
-    given-names: "S."
+  - family-names: "Christinal"
+    given-names: "Hepzibah A."
     affiliation: "Karunya Institute of Technology and Sciences"
 keywords:
   - phishing detection

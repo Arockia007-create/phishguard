@@ -755,12 +755,13 @@ def train_models(per_class: int = 15000, offline: bool = False, phish_file: str 
     res["XGBoost"] = _metrics(yte, px, ms_x)
     res["CatBoost + XGBoost (soft vote)"] = _metrics(yte, pv, ms_c + ms_x)
 
-    # Choose the fusion strategy on the VALIDATION set (the test set is never used for selection).
-    vc, vx = cat.predict_proba(Xva)[:, 1], xgb.predict_proba(Xva)[:, 1]
-    cands = {"soft_vote": (vc + vx) / 2, "catboost": vc, "xgboost": vx}
-    from sklearn.metrics import f1_score
-    strategy = max(cands, key=lambda k: (round(f1_score(yva, (cands[k] >= .5).astype(int)), 4), k == "soft_vote"))
-    print(f"[fusion] strategy chosen on validation data: {strategy}")
+    # Deployed model. Over ten seeds the soft vote was not better than CatBoost alone (manuscript, Table 6), so the
+    # default is CatBoost, whose TreeSHAP values explain exactly the probability that is shown. XGBoost is still trained
+    # as a reference; set PHISHGUARD_STRATEGY=soft_vote (or xgboost) to deploy the alternative.
+    strategy = os.environ.get("PHISHGUARD_STRATEGY", "catboost")
+    if strategy not in ("catboost", "soft_vote", "xgboost"):
+        strategy = "catboost"
+    print(f"[model] deployed strategy: {strategy}")
 
     # Reference baselines (NOT part of the deployed pipeline).
     print("[baseline] Random Forest ...")
@@ -871,7 +872,7 @@ def ml_predict(vectors: list, explain: bool = False) -> dict:
     from catboost import Pool
     import xgboost as xgb_lib
     X = np.array(vectors, dtype=np.float32)
-    strategy = STORE.meta.get("strategy", "soft_vote")
+    strategy = STORE.meta.get("strategy", "catboost")
     with STORE.lock:
         pc = STORE.cat.predict_proba(X)[:, 1]
         px = STORE.xgb.predict_proba(X)[:, 1]
@@ -1301,7 +1302,11 @@ def assess_url(raw: str, live: bool = True, explain: bool = True) -> dict:
         s2, good = live_signals(p, typo, livedata)
         signals += s2
     adj = min(sum(s["points"] for s in signals), EVIDENCE_CAP)
-    trusted = (p["registered"] in BRAND_DOMAINS or p["registered"] in STORE.trusted) and not f["hosting_platform"]
+    # Only the protected brand domains are trusted by default. Trusting every legitimate training domain downgraded
+    # almost all phishing hosted on popular domains (manuscript, Section VI-E); set PHISHGUARD_TRUST_TRAINING_DOMAINS=1
+    # to restore the earlier behaviour.
+    trust_training = os.environ.get("PHISHGUARD_TRUST_TRAINING_DOMAINS") == "1"
+    trusted = (p["registered"] in BRAND_DOMAINS or (trust_training and p["registered"] in STORE.trusted)) and not f["hosting_platform"]
     benign = False
     # Strong benign evidence from live checks lowers an uncorroborated machine-learning suspicion.
     if live and not trusted and not signals and fused < 0.97:
@@ -1788,7 +1793,7 @@ async function showModel(){
     const ab=Object.entries(m.ablation).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td class="n">'+v.f1.toFixed(4)+'</td><td class="n">'+v.roc_auc.toFixed(4)+'</td><td class="n">'+v.fpr.toFixed(4)+'</td></tr>').join('');
     const mx=Math.max(...m.top_features.map(t=>t[1]));
     let h='<h3 style="margin-top:0">Model results</h3>'+(m.synthetic?'<div class="err"><b>Synthetic demo data.</b> These numbers are not scientific results. Run training again with internet access.</div>':'')
-     +'<p class="small">Data: '+esc(m.data_source)+'<br>Samples: '+m.n_samples+' (train '+m.n_train+' / validation '+m.n_val+' / test '+m.n_test+'). Split is grouped by domain. Trained '+esc(m.trained_at)+'. Fusion strategy chosen on validation data: <b>'+esc(m.strategy.replace('_',' '))+'</b>.</p>'
+     +'<p class="small">Data: '+esc(m.data_source)+'<br>Samples: '+m.n_samples+' (train '+m.n_train+' / validation '+m.n_val+' / test '+m.n_test+'). Split is grouped by domain. Trained '+esc(m.trained_at)+'. Deployed model: <b>'+esc(m.strategy.replace('_',' '))+'</b>.</p>'
      +'<table><tr><th>Model (test set)</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">FPR</th><th class="n">ms / URL</th></tr>'+rows+'</table>'
      +'<h3>Ablation: do typo-squatting features help?</h3><table><tr><th>Feature set</th><th class="n">F1</th><th class="n">ROC-AUC</th><th class="n">FPR</th></tr>'+ab+'</table>'
      +'<h3>Most influential features (mean |SHAP|)</h3><table>'+m.top_features.map(t=>'<tr><td>'+esc(t[0])+'</td><td style="width:55%"><div class="bar"><i style="left:0;width:'+(t[1]/mx*100)+'%;background:var(--accent)"></i></div></td><td class="n">'+t[1].toFixed(3)+'</td></tr>').join('')+'</table>'
@@ -1861,7 +1866,7 @@ HOW_BODY = r"""<div class="wrap"><h2 style="margin-top:0">How PhishGuard decides
 <li><b>Certificate and domain age</b>: TLS trust and age, registration date (RDAP). HTTPS alone is never treated as proof of safety.</li>
 <li><b>Typo-squatting</b>: edit distance, look-alike characters and brand names hidden in subdomains, compared with a list of protected brands.</li>
 <li><b>Page analysis</b>: login forms, forms that send data to another site, brand names in the title, redirects. The page is read, never run.</li>
-<li><b>CatBoost + XGBoost</b> estimate the phishing probability from URL features. Their fusion strategy is picked on validation data.</li>
+<li><b>CatBoost</b> estimates the phishing probability from URL features; XGBoost is trained alongside as a reference (the soft vote of both can be enabled).</li>
 <li><b>Decision layer</b>: probability plus independent evidence gives the 0 to 100 risk score.</li>
 <li><b>Explainable AI</b>: SHAP values and rule evidence become plain-language reasons.</li></ol>
 <h2>Risk score</h2><table><tr><th>Score</th><th>Level</th><th>What to do</th></tr>

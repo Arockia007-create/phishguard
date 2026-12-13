@@ -1,0 +1,360 @@
+{
+ "shap_catboost_full_test": {
+  "n": 4063,
+  "ranking": [
+   [
+    "tld_len",
+    0.5438098971254139
+   ],
+   [
+    "host_len",
+    0.532267152759927
+   ],
+   [
+    "n_hyphens_host",
+    0.47479895103393666
+   ],
+   [
+    "n_dots_host",
+    0.4738402576669923
+   ],
+   [
+    "n_subdomains",
+    0.46661671927993426
+   ],
+   [
+    "n_digits_host",
+    0.42747777433096973
+   ],
+   [
+    "tld_abused",
+    0.41986646457506727
+   ],
+   [
+    "avg_host_token",
+    0.3718021670408904
+   ],
+   [
+    "host_entropy",
+    0.2855215303513427
+   ],
+   [
+    "typo_min_dist",
+    0.1659565023987495
+   ],
+   [
+    "special_ratio",
+    0.13835496247001047
+   ],
+   [
+    "path_entropy",
+    0.12213952441988304
+   ],
+   [
+    "longest_host_token",
+    0.09164178033700994
+   ],
+   [
+    "path_len",
+    0.0879440139708477
+   ],
+   [
+    "kw_host",
+    0.08006259042834331
+   ],
+   [
+    "digit_ratio",
+    0.07157103249557306
+   ],
+   [
+    "n_slashes",
+    0.06422261523808172
+   ],
+   [
+    "n_path_segments",
+    0.054916198946388994
+   ],
+   [
+    "url_len",
+    0.0545894892958471
+   ],
+   [
+    "n_digits_url",
+    0.04957065324040865
+   ],
+   [
+    "typo_max_sim",
+    0.048524129099411784
+   ],
+   [
+    "brand_in_sub",
+    0.04301924880114264
+   ],
+   [
+    "query_len",
+    0.02734424031793375
+   ],
+   [
+    "n_amps",
+    0.02696982527248249
+   ],
+   [
+    "kw_path",
+    0.02039873101952259
+   ],
+   [
+    "brand_in_path",
+    0.01853230742524621
+   ],
+   [
+    "hosting_platform",
+    0.018111477168000458
+   ],
+   [
+    "path_script_ext",
+    0.016216969326891158
+   ],
+   [
+    "n_equals",
+    0.013395630899409641
+   ],
+   [
+    "same_label_other_tld",
+    0.01319345311822722
+   ],
+   [
+    "n_underscores",
+    0.010628125347363092
+   ],
+   [
+    "n_qmarks",
+    0.009417208522088627
+   ],
+   [
+    "brand_in_label",
+    0.006583322905686408
+   ],
+   [
+    "has_ip",
+    0.002083760641411398
+   ],
+   [
+    "n_percent",
+    0.0019033724595447098
+   ],
+   [
+    "has_port",
+    0.001862582897309967
+   ],
+   [
+    "typo_is_brand",
+    0.0012056693227773703
+   ],
+   [
+    "n_at",
+    0.0007924875994601178
+   ],
+   [
+    "path_risky_ext",
+    0.0003504275339151431
+   ],
+   [
+    "homoglyph_hit",
+    5.978733009805706e-05
+   ],
+   [
+    "double_slash_path",
+    5.3001530355290856e-05
+   ],
+   [
+    "punycode",
+    1.809133863876812e-05
+   ],
+   [
+    "shortener",
+    0.0
+   ]
+  ]
+ },
+ "reliability_catboost": [
+  {
+   "mean_p": 0.054737776150289436,
+   "frac": 0.07166123778501629,
+   "n": 614
+  },
+  {
+   "mean_p": 0.14980264292914372,
+   "frac": 0.11238095238095239,
+   "n": 525
+  },
+  {
+   "mean_p": 0.24851629430225816,
+   "frac": 0.23010752688172043,
+   "n": 465
+  },
+  {
+   "mean_p": 0.3449375330577329,
+   "frac": 0.3719298245614035,
+   "n": 285
+  },
+  {
+   "mean_p": 0.44511405108924473,
+   "frac": 0.4302788844621514,
+   "n": 251
+  },
+  {
+   "mean_p": 0.5503119004909841,
+   "frac": 0.5085470085470085,
+   "n": 234
+  },
+  {
+   "mean_p": 0.651326548989719,
+   "frac": 0.7092511013215859,
+   "n": 227
+  },
+  {
+   "mean_p": 0.7464231549300137,
+   "frac": 0.7427184466019418,
+   "n": 206
+  },
+  {
+   "mean_p": 0.8494940802148828,
+   "frac": 0.8590909090909091,
+   "n": 220
+  },
+  {
+   "mean_p": 0.9791270746025257,
+   "frac": 0.9845559845559846,
+   "n": 1036
+  }
+ ],
+ "ece_catboost": 0.020042968449011923,
+ "worked_examples": [
+  {
+   "url": "https://www.google.com/",
+   "p": 0.013691313991212956,
+   "evidence": 0,
+   "signals": [],
+   "trusted": true,
+   "kappa": 0.35,
+   "R": 0,
+   "top_shap": []
+  },
+  {
+   "url": "http://paypa1-secure-login.xyz/verify/account",
+   "p": 0.9996847634869231,
+   "evidence": 30,
+   "signals": [
+    "The domain uses look-alike characters or digits to imitate 'paypal' (paypal.com)."
+   ],
+   "trusted": false,
+   "kappa": 1.0,
+   "R": 100,
+   "top_shap": [
+    [
+     "tld_abused",
+     2.8997204260042553
+    ],
+    [
+     "n_hyphens_host",
+     1.6747458344304549
+    ],
+    [
+     "kw_host",
+     0.818143809925624
+    ],
+    [
+     "n_digits_host",
+     0.6079315334953922
+    ]
+   ]
+  },
+  {
+   "url": "https://karunya-login.com/",
+   "p": 0.9086103920780694,
+   "evidence": 18,
+   "signals": [
+    "The domain combines the name 'karunya' with extra words - a common impersonation pattern. The real site is karunya.edu."
+   ],
+   "trusted": false,
+   "kappa": 1.0,
+   "R": 100,
+   "top_shap": [
+    [
+     "n_hyphens_host",
+     1.6196781617045246
+    ],
+    [
+     "kw_host",
+     0.4695300080170894
+    ],
+    [
+     "n_dots_host",
+     0.4456012622074015
+    ],
+    [
+     "brand_in_label",
+     0.3111154048412542
+    ]
+   ]
+  },
+  {
+   "url": "http://secure.paypal.com.account-verify.top/signin",
+   "p": 0.9998054956303248,
+   "evidence": 28,
+   "signals": [
+    "The name 'paypal' appears in the subdomain, but the real website is 'account-verify.top', not paypal.com."
+   ],
+   "trusted": false,
+   "kappa": 1.0,
+   "R": 100,
+   "top_shap": [
+    [
+     "tld_abused",
+     2.349053804038336
+    ],
+    [
+     "host_len",
+     1.4205347754203066
+    ],
+    [
+     "n_hyphens_host",
+     1.2106397326850131
+    ],
+    [
+     "n_dots_host",
+     1.0210790468693676
+    ]
+   ]
+  },
+  {
+   "url": "https://xk3j9qwz7.weebly.com/a/b",
+   "p": 0.9916157969057302,
+   "evidence": 6,
+   "signals": [
+    "free hosting platform"
+   ],
+   "trusted": false,
+   "kappa": 1.0,
+   "R": 100,
+   "top_shap": [
+    [
+     "n_subdomains",
+     1.327541214183465
+    ],
+    [
+     "n_digits_host",
+     1.0292374889204388
+    ],
+    [
+     "typo_min_dist",
+     0.8304090715714546
+    ],
+    [
+     "host_entropy",
+     0.7690284558695111
+    ]
+   ]
+  }
+ ]
+}
