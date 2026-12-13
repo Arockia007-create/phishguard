@@ -4,8 +4,8 @@ title: "PhishGuard: Explainable multi-modal phishing risk assessment"
 type: software
 license: MIT
 repository-code: "https://github.com/Arockia007-create/phishguard"
-version: "2.0.0"
-date-released: "2026-12-13"
+version: "2.0.1"
+date-released: "2026-12-14"
 authors:
   - family-names: "V"
     given-names: "Arockia Joshwa"

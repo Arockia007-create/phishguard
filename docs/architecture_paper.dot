@@ -4,7 +4,7 @@ digraph G {
   edge [color="#444444", arrowsize=0.7, fontname="Liberation Sans", fontsize=9];
   in [label=<<b>Input: URL</b><br/><font point-size="9">typed, pasted or visited page</font>>];
   A [label=<<b>A  Parse</b><br/><font point-size="9">normalise, registered domain</font>>];
-  B [label=<<b>B  Brand analysis</b><br/><font point-size="9">83 brands, edit distance, look-alikes</font>>, fillcolor="#e8e8e3"];
+  B [label=<<b>B  Brand analysis</b><br/><font point-size="9">82 brands, edit distance, look-alikes</font>>, fillcolor="#e8e8e3"];
   C [label=<<b>C  Lexical features</b><br/><font point-size="9">43 features (no HTTPS feature)</font>>];
   D [label=<<b>D  CatBoost</b><br/><font point-size="9">features of B and C</font>>, fillcolor="#dbe8f7", color="#1f6fc5", penwidth=2.2];
   F [label=<<b>E  Decision layer</b><br/><font point-size="9">probability + rule evidence, 0-100 score</font>>, fillcolor="#e8e8e3"];

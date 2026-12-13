@@ -11,7 +11,8 @@ def enc_batch(urls, maxlen):
         a[i, :len(c)] = c
     return torch.tensor(a)
 
-def train_char(kind, tr_urls, ytr, va_urls, yva, te_list, seed, epochs, maxlen):
+def train_char(kind, tr_urls, ytr, va_urls, yva, te_list, seed, epochs, maxlen, patience=None):
+    """patience: stop after this many epochs without a lower validation loss (None: run all epochs)."""
     import torch, torch.nn as nn
     torch.manual_seed(seed); torch.set_num_threads(2)
     Xt, Xv = enc_batch(tr_urls, maxlen), enc_batch(va_urls, maxlen); yt = torch.tensor(ytr, dtype=torch.float32); yv = torch.tensor(yva, dtype=torch.float32)
@@ -34,7 +35,7 @@ def train_char(kind, tr_urls, ytr, va_urls, yva, te_list, seed, epochs, maxlen):
                 h = h.masked_fill(m.unsqueeze(-1), 0).sum(1) / (~m).sum(1, keepdim=True).clamp(min=1)
                 return s.o(s.d(h)).squeeze(1)
         lr = 1e-3
-    net = Net(); opt = torch.optim.Adam(net.parameters(), lr); lossf = nn.BCEWithLogitsLoss(); best, best_state = 1e9, None; curve = []
+    net = Net(); opt = torch.optim.Adam(net.parameters(), lr); lossf = nn.BCEWithLogitsLoss(); best, best_state, best_ep = 1e9, None, 0; curve = []
     for ep in range(epochs):
         net.train(); perm = torch.randperm(len(Xt)); tl = 0.0
         for i in range(0, len(Xt), 128):
@@ -44,7 +45,9 @@ def train_char(kind, tr_urls, ytr, va_urls, yva, te_list, seed, epochs, maxlen):
             vl = float(np.mean([lossf(net(Xv[i:i + 512]), yv[i:i + 512]).item() * len(Xv[i:i + 512]) for i in range(0, len(Xv), 512)]) * math.ceil(len(Xv) / 512) / len(Xv))
         curve.append({"epoch": ep + 1, "train_loss": tl / len(Xt), "val_loss": vl})
         if vl < best:
-            best, best_state = vl, {k: v.clone() for k, v in net.state_dict().items()}
+            best, best_state, best_ep = vl, {k: v.clone() for k, v in net.state_dict().items()}, ep
+        elif patience is not None and ep - best_ep >= patience:
+            break
     net.load_state_dict(best_state); net.eval(); outs = []
     with torch.no_grad():
         for urls in te_list:

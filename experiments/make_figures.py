@@ -22,7 +22,6 @@ fig, ax = plt.subplots(figsize=(3.45, 3.0))
 styles = [("CatBoost", roc["CatBoost"], dict(color=BLUE, lw=1.8)),
           ("Soft vote", roc["Soft vote"], dict(color=DARK, lw=1.0, ls="--")),
           ("Character CNN", roc["Character CNN"], dict(color=GREEN, lw=1.0, ls="-.")),
-          ("Character transformer", roc["Character transformer"], dict(color=BROWN, lw=1.0, ls=(0, (3, 1, 1, 1, 1, 1)))),
           ("Random Forest", roc_old["Random Forest"], dict(color=GREY, lw=1.0, ls="-.")),
           ("Char n-gram TF-IDF + LR", roc_old["Char n-gram TF-IDF + LR"], dict(color="#c48a3a", lw=1.0, ls=":"))]
 from sklearn.metrics import auc as _auc
@@ -69,8 +68,10 @@ fig.tight_layout(); fig.savefig(OUT / "fig4.png"); plt.close(fig)
 
 # ---- Fig. neural loss curves (CNN, transformer)
 fig, ax = plt.subplots(figsize=(3.45, 2.2))
+HH = J("rev_H.json") if (RES / "rev_H.json").exists() else None
 for key, nm, col in (("cnn_curve", "Character CNN", GREEN), ("transformer_curve", "Character transformer", BROWN)):
-    cv = A["runs"]["42"][key]
+    cv = HH["runs"]["42"]["curve"] if (key == "transformer_curve" and HH and "42" in HH["runs"]) else A["runs"]["42"][key]
+    if key == "transformer_curve" and HH and "42" in HH["runs"]: ax.axvline(HH["runs"]["42"]["best_epoch"], color=col, lw=0.6, ls=":")
     ax.plot([e["epoch"] for e in cv], [e["train_loss"] for e in cv], "o-", color=col, ms=2.5, lw=1.0, label=f"{nm}, train")
     ax.plot([e["epoch"] for e in cv], [e["val_loss"] for e in cv], "s--", color=col, ms=2.5, lw=1.0, label=f"{nm}, val.")
 ax.set_xlabel("Epoch"); ax.set_ylabel("Log-loss"); ax.legend(frameon=False, fontsize=5.5)

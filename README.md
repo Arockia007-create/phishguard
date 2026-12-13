@@ -25,27 +25,33 @@ Authors: Arockia Joshwa V., J. A. M. Rexie, Hepzibah A. Christinal.
 | Normalisation | Cleans the input, converts internationalised names to punycode, finds the registered domain |
 | Brand analysis | Detects look-alike and typo-squatted brand names (optimal string alignment distance, homoglyph mapping) and suggests the real site |
 | Lexical features | 43 URL features: lengths, host structure, entropy, keywords, typo-squatting |
-| Learned model | Soft vote of CatBoost and XGBoost |
+| Learned model | CatBoost (soft vote with XGBoost available as an option) |
 | Live evidence | DNS, TLS certificate, domain age (RDAP) and page analysis, with private addresses never contacted |
 | Decision layer | `R = clip(κ · (100·p + min(55, Σ evidence points)))`, mapped to Low / Medium / High / Critical |
 | Explanations | TreeSHAP reasons for users and a detailed analyst view |
 | E-mail branch | SPF/DKIM/DMARC, sender-header and content checks, embedded links scored by the URL model |
 | Delivery | Local Flask service, web dashboard and a Chrome (Manifest V3) extension |
 
-## Key results (ten seeds, domain-disjoint splits; manuscript v6)
+## Key results (ten seeds, domain-disjoint splits; manuscript v8)
 
 | Measure | Value |
 |---|---|
 | CatBoost (deployed model) F1 / ROC-AUC | 0.814 / 0.905 |
-| Naive construction: own test → path-neutral test → natural test | 97.4% → 50.6% → 47.8% accuracy |
-| Form-matched protocol (host length, suffix, "www." matched) | ROC-AUC 0.906 → 0.759 |
-| False alarms on independent legitimate sources | 24.1–50.7% |
-| OpenPhish URLs first seen Nov. 2026 (≈3,000 per seed) | 78.5% detected (95% CI 77.0–80.0%) |
-| 417,872 time-stamped OpenPhish URLs, Oct. 2024 – Nov. 2026 | 75.5–86.2% per month, no trend |
+| Naive construction: own test → path-neutral test → natural test (CatBoost) | 97.5% → 51.0% → 48.0% accuracy |
+| Form-matched protocol vs. size-matched random subsample | ROC-AUC 0.905 → 0.757 vs. 0.896 |
+| False alarms on independent legitimate sources | 24.1–51.4% |
+| OpenPhish URLs first seen Nov. 2026 (≈3,000 per seed) | 78.4% detected (95% CI 76.9–79.8%) |
+| Chronological split, 17 months (phishing-side drift) | −1.1 recall points on average (95% CI −0.3 to 2.4), not significant |
+| Hand audit, 200 URLs per training source | Phishing.Database 1.8% wrong (37 undecidable from the string); FZ-benign 0% |
 | Recall at a 1% false-positive rate | 0.508 |
-| Explained quick verdict (median, service code) | 5.6 ms |
+| Explained verdict (median, service code) | 4.8 ms |
 
-Nine learners (including a soft vote, a character CNN and a character transformer) lead to the same conclusions. Use the model as decision support, not for automatic blocking.
+Learners trained from scratch perform alike in distribution but differ on independent legitimate sources, and every one of them fails on some source. Use the model as decision support, not for automatic blocking.
+
+### Changes in v2.0.1
+- Third-round revision analyses: `experiments/rev_G.py` (construction shortcut, hand-made lists and trusted-domain experiment with CatBoost; group deletion against size-matched random feature sets) and `experiments/rev_H_transformer.py` (character transformer trained to convergence).
+- Hand-labelled audit sheets in `results/manual_audit/` with `experiments/score_manual_audit.py`.
+- The authors' institution, added to the brand list for local testing, has been removed from the released list (82 brands, 94 domains).
 
 ### Changes in v2.0.0
 - The deployed model is CatBoost alone (`PHISHGUARD_STRATEGY=soft_vote` restores the vote), so TreeSHAP explains exactly the shown probability.

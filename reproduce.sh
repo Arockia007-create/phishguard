@@ -20,6 +20,9 @@ python experiments/rev_D_predictions.py
 python experiments/rev_E.py
 python experiments/rev_F_rules.py
 python experiments/rev_C_latency.py
+# third-round analyses (CatBoost re-runs, size-matched group deletion, transformer to convergence)
+python experiments/rev_G.py
+python experiments/rev_H_transformer.py
 # tables (LaTeX + numbers.json) and figures
 python experiments/make_tables.py paper_tables
 python experiments/make_figures.py paper_fig

@@ -113,7 +113,7 @@ except Exception:
 # --------------------------------------------------------------------------------------
 # (brand label, [legitimate registered domains]) - extend this list for your own targets.
 BRANDS = [
-    ("karunya", ["karunya.edu"]), ("google", ["google.com", "google.co.in", "gmail.com", "googleapis.com"]),
+    ("google", ["google.com", "google.co.in", "gmail.com", "googleapis.com"]),
     ("gmail", ["gmail.com"]), ("youtube", ["youtube.com"]), ("microsoft", ["microsoft.com"]),
     ("outlook", ["outlook.com", "outlook.live.com"]), ("office365", ["office.com"]), ("onedrive", ["onedrive.com"]),
     ("apple", ["apple.com"]), ("icloud", ["icloud.com"]), ("amazon", ["amazon.com", "amazon.in"]),
@@ -1705,7 +1705,7 @@ pre{background:#0f2133;color:#d7e4f1;padding:14px;border-radius:8px;overflow:aut
       <p class="hint">Live checks take a few seconds. The page is only read, never run.</p>
       <button class="go" id="goUrl">Check link</button>
       <div class="examples">Try an example:<br>
-        <button data-url="karunya.edu">karunya.edu</button><button data-url="kaarunya-login.com/verify">kaarunya-login.com</button><button data-url="paypal.com.secure-verify.tk/signin.php">paypal.com.secure-verify.tk</button><button data-url="https://github.com/">github.com</button>
+        <button data-url="paypa1-secure-login.xyz">paypa1-secure-login.xyz</button><button data-url="microsoft-account-verify.com">microsoft-account-verify.com</button><button data-url="paypal.com.secure-verify.tk/signin.php">paypal.com.secure-verify.tk</button><button data-url="https://github.com/">github.com</button>
       </div>
     </div>
     <div id="pMail" hidden>
@@ -1849,7 +1849,7 @@ def site_page(title: str, active: str, body: str, script: str = "") -> str:
 HOME_BODY = r"""<div class="wrap"><section class="hero"><h1>Know before you click.</h1>
 <p>PhishGuard checks links, websites and e-mails with CatBoost and XGBoost, live DNS and certificate checks, and typo-squatting detection. Then it tells you why, in plain language.</p>
 <a class="btn" href="/check">Check a link or e-mail</a><a class="btn alt" href="/analyst">Analyst dashboard</a></section>
-<div class="sample"><div class="n">92</div><div><b>kaarunya-login.com</b><br>Possible typo-squatting of <code>karunya.edu</code>. Login keyword in the domain. New domain, unusual infrastructure.<br><span class="small">Example of a result. Do not enter passwords or OTPs.</span></div></div>
+<div class="sample"><div class="n">92</div><div><b>paypa1-secure-login.xyz</b><br>Possible typo-squatting of <code>paypal.com</code>. Login keyword in the domain. New domain, unusual infrastructure.<br><span class="small">Example of a result. Do not enter passwords or OTPs.</span></div></div>
 <div class="grid"><div class="card"><h3>Multi-modal</h3>URLs, live websites and e-mails (headers, sender, Reply-To, SPF/DKIM/DMARC, links, attachments) in one framework.</div>
 <div class="card"><h3>Typo-squatting</h3>Edit distance, look-alike characters and brand-in-subdomain tricks, with a "Did you mean...?" suggestion.</div>
 <div class="card"><h3>Explainable</h3>Every score comes with reasons. Normal users see 2 to 4 short reasons. Analysts see SHAP values, features and raw evidence.</div>
