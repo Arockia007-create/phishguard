@@ -50,16 +50,13 @@ Nine learners (including a soft vote, a character CNN and a character transforme
 ### Changes in v2.0.0
 - The deployed model is CatBoost alone (`PHISHGUARD_STRATEGY=soft_vote` restores the vote), so TreeSHAP explains exactly the shown probability.
 - Only protected brand domains receive the trusted-domain discount (`PHISHGUARD_TRUST_TRAINING_DOMAINS=1` restores the old rule, which hid most phishing on popular domains).
-- Revision experiments: `experiments/rev_A.py` … `rev_D_predictions.py`, tables and figures with `make_tables.py` / `make_figures.py`; raw per-seed predictions in `results/predictions/`; label-audit samples in `results/audit_*.csv`.
+- Revision experiments: `experiments/rev_A.py` … `rev_F_rules.py`, tables and figures with `make_tables.py` / `make_figures.py`; raw per-seed predictions in `results/predictions/`; label-audit samples in `results/audit_*.csv`.
 
-### Reproducing the revision
+### Reproducing every table and figure
 ```bash
-pip install -r requirements-lock.txt        # exact versions (CPU)
-bash scripts/fetch_data.sh /tmp/ds          # pinned sources, hashes checked
-cd experiments
-EXT=/tmp/ds python rev_A.py && EXT=/tmp/ds python rev_B.py && EXT=/tmp/ds python rev_D_predictions.py && EXT=/tmp/ds python rev_C_latency.py
-python make_tables.py ../paper_tables && python make_figures.py ../paper_fig
+bash reproduce.sh /tmp/ds      # pinned environment + data (hashes checked), all experiments, tables and figures
 ```
+The run takes several hours on two CPU cores and resumes where it stopped. Tables are written to `paper_tables/` (LaTeX and `numbers.json`), figures to `paper_fig/`.
 
 ## Quick start
 

@@ -877,10 +877,10 @@ def ml_predict(vectors: list, explain: bool = False) -> dict:
         pc = STORE.cat.predict_proba(X)[:, 1]
         px = STORE.xgb.predict_proba(X)[:, 1]
         contrib = None
-        if explain:
-            sc = STORE.cat.get_feature_importance(Pool(X), type="ShapValues")
-            sx = STORE.xgb.get_booster().predict(xgb_lib.DMatrix(X), pred_contribs=True)
-            contrib = {"soft_vote": (sc + sx) / 2, "catboost": sc, "xgboost": sx}[strategy][:, :-1]
+        if explain:   # TreeSHAP only for the learner(s) whose probability is shown
+            sc = STORE.cat.get_feature_importance(Pool(X), type="ShapValues") if strategy in ("catboost", "soft_vote") else None
+            sx = STORE.xgb.get_booster().predict(xgb_lib.DMatrix(X), pred_contribs=True) if strategy in ("xgboost", "soft_vote") else None
+            contrib = {"soft_vote": lambda: (sc + sx) / 2, "catboost": lambda: sc, "xgboost": lambda: sx}[strategy]()[:, :-1]
     fused = {"soft_vote": (pc + px) / 2, "catboost": pc, "xgboost": px}[strategy]
     return {"catboost": pc, "xgboost": px, "fused": fused, "contrib": contrib, "strategy": strategy}
 

@@ -49,8 +49,9 @@ rows, ps, deltas = [], [], {}
 ref = per_seed("CatBoost", "f1"); refauc = per_seed("CatBoost", "roc_auc")
 for lab, key in MODELS[1:]:
     if key == "Character transformer" and not have_tf: continue
-    d = ref - per_seed(key, "f1"); deltas[lab] = d; ps.append(ctest(d, ratio))
-adj = dict(zip(deltas, holm(ps)))
+    d = ref - per_seed(key, "f1"); deltas[lab] = d
+    if key != "Character transformer": ps.append(ctest(d, ratio))     # undertrained lower bound: not tested
+adj = dict(zip([l for l in deltas if l != "Character transformer"], holm(ps))); adj["Character transformer"] = float("nan")
 cols = ["accuracy", "precision", "recall", "f1", "roc_auc", "fpr"]
 means = {lab: {c: per_seed(key, c).mean() for c in cols} for lab, key in MODELS if key != "Character transformer" or have_tf}
 best = {c: (min if c == "fpr" else max)(means, key=lambda l: means[l][c]) for c in cols}
@@ -59,7 +60,7 @@ for lab, key in MODELS:
     cells = []
     for c in cols:
         t = ms(per_seed(key, c)); cells.append(f"\\textbf{{{t}}}" if best[c] == lab else t)
-    dl = "--" if lab.startswith("CatBoost") else f"{deltas[lab].mean():+.3f}"; pp = "--" if lab.startswith("CatBoost") else fp(adj[lab])
+    dl = "--" if lab.startswith("CatBoost") else f"{deltas[lab].mean():+.3f}"; pp = "--" if lab.startswith("CatBoost") else ("--$^{\\dagger}$" if key == "Character transformer" else fp(adj[lab]))
     rows.append(f"{lab} & " + " & ".join(cells) + f" & {dl} & {pp}\\\\")
 w("v6_main.tex", "\\begin{tabular}{@{}lcccccccc@{}}\\toprule\nModel & Accuracy & Precision & Recall & F1 & ROC-AUC & FPR & $\\Delta$F1 & $p$ (Holm)\\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}")
 NUM.update(f1_cat=f"{ref.mean():.3f}", auc_cat=f"{refauc.mean():.3f}", f1_vote=f"{per_seed('CatBoost + XGBoost (soft vote)', 'f1').mean():.3f}",
@@ -70,7 +71,7 @@ NUM.update(f1_cat=f"{ref.mean():.3f}", auc_cat=f"{refauc.mean():.3f}", f1_vote=f
            p_cnn=fp(adj["Character CNN"]), auc_t1=f"{refauc.mean():.3f}")
 NUM["holm_n"] = str(len(ps))
 if have_tf:
-    NUM.update(f1_tf=f"{per_seed('Character transformer', 'f1').mean():.3f}", auc_tf=f"{per_seed('Character transformer', 'roc_auc').mean():.3f}", p_tf=fp(adj["Character transformer"]),
+    NUM.update(f1_tf=f"{per_seed('Character transformer', 'f1').mean():.3f}", auc_tf=f"{per_seed('Character transformer', 'roc_auc').mean():.3f}",
                tf_ext_auc=f"{np.mean([A['runs'][s]['transformer_external_auc'] for s in SEEDS]):.3f}")
 NUM["cat_ext_auc"] = f"{np.mean([A['runs'][s]['catboost_external_auc'] for s in seedsA]):.3f}"
 NUM["vote_ext_auc"] = f"{np.mean([A['runs'][s]['soft_vote_external_auc'] for s in seedsA]):.3f}"
@@ -98,7 +99,7 @@ if (RES / "predictions" / "T1_seed42.csv.gz").exists():
         v = np.array(v); rws.append(f"{int(a * 100)}\\% & {ms(v[:, 0])} & {ms(v[:, 1])} & {ms(v[:, 2])} & {ms(v[:, 3])}\\\\")
     w("v6_operating.tex", "\\begin{tabular}{@{}lcccc@{}}\\toprule\nTarget FPR & Max.\\ TPR (test) & Test FPR & Test TPR & Precision\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
     v1 = np.array(op[0.01]); tpr1, fpr1 = v1[:, 2].mean(), v1[:, 1].mean(); prec01 = tpr1 * 0.01 / (tpr1 * 0.01 + fpr1 * 0.99)
-    NUM.update(op1_tpr=f"{tpr1:.3f}", op1_fpr=pct(fpr1), op1_prec=f"{v1[:, 3].mean():.3f}", op1_prec_prev=f"{prec01:.2f}", ap_cat=f"{np.mean(aps):.3f}")
+    NUM.update(op1_tpr=f"{tpr1:.3f}", op1_fpr=pct(fpr1), op1_fpr4=f"{fpr1:.4f}", op1_tpr4=f"{tpr1:.4f}", op1_prec=f"{v1[:, 3].mean():.3f}", op1_prec_prev=f"{prec01:.2f}", ap_cat=f"{np.mean(aps):.3f}")
 
 # ============ shortcut (+ natural test) ============
 sc = X2["shortcut"]; rs = []
@@ -320,3 +321,173 @@ if D.get("worked_examples"):
         rr.append(f"{{\\footnotesize\\nolinkurl{{{url}}}}} & {e['p']:.3f} & {e['evidence']} & {e['kappa']:.2f} & {e['R']} ({band}) & {sig} & {top}\\\\")
     w("v6_examples.tex", "\\begin{tabular}{@{}>{\\raggedright}p{3.4cm}cccp{1.5cm}>{\\raggedright}p{5.4cm}>{\\raggedright\\arraybackslash}p{4.4cm}@{}}\\toprule\nInput & $p$ & Evid. & $\\kappa$ & $R$ & Rule evidence & Largest learned contributions\\\\\\midrule\n" + "\n".join(rr) + "\n\\bottomrule\n\\end{tabular}")
     json.dump(NUM, open(OUT / "numbers.json", "w"), indent=1)
+
+# =====================================================================================================
+# Second revision (v7): CatBoost primary; tables from rev_E.json and rev_F.json
+# =====================================================================================================
+EE = J("rev_E.json") if (RES / "rev_E.json").exists() else None
+FF = J("rev_F.json") if (RES / "rev_F.json").exists() else None
+def sgn(x, d=3):
+    s = f"{x:+.{d}f}"
+    return s.replace("+0.000", "0.000").replace("-0.000", "0.000")
+if EE:
+    sE = [s for s in SEEDS if s in EE["runs"]]
+    def ext_rates(cfg, nm, mk): return np.array([EE["runs"][s][cfg]["external"][nm][mk][0] / EE["runs"][s][cfg]["external"][nm][mk][1] for s in sE])
+    def ext_n(cfg, nm): return np.mean([EE["runs"][s][cfg]["external"][nm]["CatBoost"][1] for s in sE])
+    def cell(r, n, ci=True):
+        lo, hi = wil(r.mean() * n, n)
+        return f"{r.mean():.3f}\\,$\\pm$\\,{r.std(ddof=1):.3f}" + (f" [{lo:.3f}, {hi:.3f}]" if ci else "")
+    SETS2 = [("OpenPhish feed 30 Nov. 2026", "OpenPhish snapshot, 30 Nov.\\ 2026 (TPR)"), ("OpenPhish Nov. 2026 (enlarged)", "OpenPhish, first seen Nov.\\ 2026 (TPR)"),
+             ("Sahingoz phishing", "Sahingoz et al.\\ phishing (TPR)"), ("Sahingoz legitimate", "Sahingoz et al.\\ legitimate (FPR)"),
+             ("FZ-benign", "FZ-benign (FPR)"), ("CrUX popular", "CrUX popular origins (FPR)"), ("CrUX long tail", "CrUX long-tail origins (FPR)")]
+    rws = []
+    for nm, lab in SETS2:
+        n = ext_n("T1", nm)
+        rws.append(f"{lab} & {int(round(n)):,} & {cell(ext_rates('T1', nm, 'CatBoost'), n)} & {cell(ext_rates('T2', nm, 'CatBoost'), n, False)} & {cell(ext_rates('T3', nm, 'CatBoost'), n, False)}\\\\")
+        if nm == "Sahingoz phishing": rws.append("\\midrule")
+    ind = [ms([EE["runs"][s][c]["in_dist"]["CatBoost"]["auc"] for s in sE]) for c in ("T1", "T2", "T3")]
+    rws.append("\\midrule\nIn-distribution ROC-AUC (own test split) & -- & " + " & ".join(ind) + "\\\\")
+    w("v7_cross.tex", "\\begin{tabular}{@{}lcccc@{}}\\toprule\nExternal test set & $n$/seed & T1: path-neutral & T2: + real-path legit. & T3: real vs.\\ real\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    for cfg in ("T1", "T2", "T3"):
+        for nm, key in (("OpenPhish feed 30 Nov. 2026", "opsnap"), ("OpenPhish Nov. 2026 (enlarged)", "opnov"), ("Sahingoz phishing", "pddph"), ("Sahingoz legitimate", "pddlg"),
+                        ("FZ-benign", "fz"), ("CrUX popular", "cruxpop"), ("CrUX long tail", "cruxtail")):
+            r = ext_rates(cfg, nm, "CatBoost"); n = ext_n(cfg, nm); lo, hi = wil(r.mean() * n, n)
+            NUM[f"c{cfg}_{key}"] = pct(r.mean()); NUM[f"c{cfg}_{key}_ci"] = f"{100 * lo:.1f}--{100 * hi:.1f}\\%"; NUM[f"c{cfg}_{key}_sd"] = f"{100 * r.std(ddof=1):.1f}"; NUM[f"c{cfg}_{key}_n"] = f"{int(round(n)):,}"
+    NUM["cauc_T3"] = f"{np.mean([EE['runs'][s]['T3']['in_dist']['CatBoost']['auc'] for s in sE]):.3f}"
+    # learners on the external sets (T1)
+    LRN = [("CatBoost", "CatBoost"), ("Soft vote", "Soft vote"), ("Character CNN", "Char.\\ CNN"), ("Char n-gram TF-IDF + LR", "Char $n$-gram")]
+    rws = []
+    for nm, lab in SETS2[1:]:
+        rws.append(f"{lab} & " + " & ".join(ms(ext_rates('T1', nm, mk)) for mk, _ in LRN) + "\\\\")
+        if nm == "Sahingoz phishing": rws.append("\\midrule")
+    rws.append("\\midrule\nIn-distribution ROC-AUC & " + " & ".join(ms([EE['runs'][s]['T1']['in_dist'][mk]['auc'] for s in sE]) for mk, _ in LRN) + "\\\\")
+    w("v7_learners_ext.tex", "\\begin{tabular}{@{}lcccc@{}}\\toprule\nExternal test set (T1) & " + " & ".join(l for _, l in LRN) + "\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    for mk, k in (("Character CNN", "cnn"), ("Char n-gram TF-IDF + LR", "ngr"), ("Soft vote", "vote")):
+        NUM[f"lx_{k}_fz"] = pct(ext_rates("T1", "FZ-benign", mk).mean()); NUM[f"lx_{k}_pddlg"] = pct(ext_rates("T1", "Sahingoz legitimate", mk).mean())
+        NUM[f"lx_{k}_pddph"] = pct(ext_rates("T1", "Sahingoz phishing", mk).mean()); NUM[f"lx_{k}_opnov"] = pct(ext_rates("T1", "OpenPhish Nov. 2026 (enlarged)", mk).mean())
+        NUM[f"lx_{k}_cruxtail"] = pct(ext_rates("T1", "CrUX long tail", mk).mean())
+    # edits and subgroups (CatBoost, soft vote)
+    E1 = lambda nm, mk: np.array([EE["runs"][s]["T1"]["edits"][nm][mk] for s in sE])
+    base_c = E1("Unmodified", "CatBoost"); rws = ["\\textit{(a) URL edits} & & & \\\\"]
+    for nm, lab in (("Unmodified", "Unmodified"), ("Path removed", "Path removed"), ("Benign path appended", "Benign path appended"), ("www. prefix added", "``www.'' prefix added"),
+                    ("HTTPS forced", "HTTPS forced"), ("Path + www. + HTTPS", "Path + ``www.'' + HTTPS")):
+        c = E1(nm, "CatBoost"); v = E1(nm, "Soft vote")
+        rws.append(f"{lab} & {ms(c)} & {'--' if nm == 'Unmodified' else sgn((c - base_c).mean())} & {ms(v)}\\\\")
+    NUM.update(edit_www=f"{100 * -(E1('www. prefix added', 'CatBoost') - base_c).mean():.1f}", edit_all=f"{100 * -(E1('Path + www. + HTTPS', 'CatBoost') - base_c).mean():.1f}",
+               edit_base=f"{base_c.mean():.3f}", edit_all_abs=f"{E1('Path + www. + HTTPS', 'CatBoost').mean():.3f}", edit_https=sgn((E1('HTTPS forced', 'CatBoost') - base_c).mean()),
+               edit_path=f"{100 * -(E1('Path removed', 'CatBoost') - base_c).mean():.1f}", edit_benign=f"{100 * -(E1('Benign path appended', 'CatBoost') - base_c).mean():.1f}")
+    rws.append("\\midrule\n\\textit{(b) Subgroups} & & $n$/seed & \\\\")
+    for nm, lab in (("Abused suffix", "Abused suffix"), ("Shared-hosting platform", "Shared-hosting platform"), ("Brand distance <=2 edits", "Brand distance $\\le$2 edits"),
+                    ("Scheme HTTPS", "Scheme HTTPS"), ("Scheme HTTP", "Scheme HTTP"), ("Path or query present", "Path or query present"), ("Bare host", "Bare host")):
+        sg = [EE["runs"][s]["T1"]["subgroups"][nm] for s in sE]
+        rws.append(f"{lab} & {ms([g['CatBoost'] for g in sg])} & {int(round(np.mean([g['n'] for g in sg]))):,} & {ms([g['Soft vote'] for g in sg])}\\\\")
+    w("v7_robust.tex", "\\begin{tabular}{@{}lccc@{}}\\toprule\nCondition (phishing test URLs) & CatBoost & $\\Delta$ or $n$ & Soft vote\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    NUM["sub_abused"] = f"{np.mean([EE['runs'][s]['T1']['subgroups']['Abused suffix']['CatBoost'] for s in sE]):.3f}"
+    NUM["sub_hosting"] = f"{np.mean([EE['runs'][s]['T1']['subgroups']['Shared-hosting platform']['CatBoost'] for s in sE]):.3f}"
+    # form-matched and size control (CatBoost)
+    MT = lambda k, f_: np.array([f_(EE["runs"][s]["T1"]["matched"][k]) for s in sE])
+    rws = []
+    t1f = np.array([EE["runs"][s]["T1"]["in_dist"]["CatBoost"]["f1"] for s in sE]); t1a = np.array([EE["runs"][s]["T1"]["in_dist"]["CatBoost"]["auc"] for s in sE])
+    t1n = int(round(np.mean([A["runs"][s_]["n_train"] for s_ in seedsA])))
+    rws.append(f"URLs per seed (training) & 20{{,}}000 ({t1n:,}) & {int(round(MT('size control', lambda d: d['n']).mean())):,} ({int(round(MT('size control', lambda d: d['n_train']).mean())):,}) & {int(round(MT('form-matched', lambda d: d['n']).mean())):,} ({int(round(MT('form-matched', lambda d: d['n_train']).mean())):,})\\\\")
+    rws.append(f"In-distribution F1 & {ms(t1f)} & {ms(MT('size control', lambda d: d['in_dist']['f1']))} & {ms(MT('form-matched', lambda d: d['in_dist']['f1']))}\\\\")
+    rws.append(f"In-distribution ROC-AUC & {ms(t1a)} & {ms(MT('size control', lambda d: d['in_dist']['auc']))} & {ms(MT('form-matched', lambda d: d['in_dist']['auc']))}\\\\")
+    rws.append(f"Recall, unedited / ``www.'' added & {base_c.mean():.3f} / {E1('www. prefix added', 'CatBoost').mean():.3f} & {MT('size control', lambda d: d['recall']).mean():.3f} / {MT('size control', lambda d: d['recall_www']).mean():.3f} & {MT('form-matched', lambda d: d['recall']).mean():.3f} / {MT('form-matched', lambda d: d['recall_www']).mean():.3f}\\\\\\midrule")
+    for nm, lab in SETS2[1:]:
+        a = MT("form-matched", lambda d: d["external"][nm][0] / d["external"][nm][1]); b = MT("size control", lambda d: d["external"][nm][0] / d["external"][nm][1])
+        rws.append(f"{lab} & {ms(ext_rates('T1', nm, 'CatBoost'))} & {ms(b)} & {ms(a)}\\\\")
+        NUM["m7_" + nm.split()[0].lower()[:4] + "_" + (nm.split()[1][:3].lower() if len(nm.split()) > 1 else "x")] = pct(a.mean())
+        NUM["s7_" + nm.split()[0].lower()[:4] + "_" + (nm.split()[1][:3].lower() if len(nm.split()) > 1 else "x")] = pct(b.mean())
+    w("v7_matched.tex", "\\begin{tabular}{@{}lccc@{}}\\toprule\nMeasure (CatBoost) & T1 (path-neutral) & Size control & Form-matched\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    NUM.update(m7_auc=f"{MT('form-matched', lambda d: d['in_dist']['auc']).mean():.3f}", s7_auc=f"{MT('size control', lambda d: d['in_dist']['auc']).mean():.3f}",
+               m7_n=f"{int(round(MT('form-matched', lambda d: d['n']).mean())):,}", m7_f1=f"{MT('form-matched', lambda d: d['in_dist']['f1']).mean():.3f}",
+               s7_f1=f"{MT('size control', lambda d: d['in_dist']['f1']).mean():.3f}", c_auc_t1=f"{t1a.mean():.3f}",
+               m7_rec=f"{MT('form-matched', lambda d: d['recall']).mean():.3f}", m7_rec_www=f"{MT('form-matched', lambda d: d['recall_www']).mean():.3f}",
+               s7_rec=f"{MT('size control', lambda d: d['recall']).mean():.3f}", s7_rec_www=f"{MT('size control', lambda d: d['recall_www']).mean():.3f}")
+    # LOSO (CatBoost)
+    rws = []
+    for held, lab in (("OpenDNS, generated paths", "OpenDNS, generated paths"), ("Sahingoz legitimate", "Sahingoz et al.\\ legitimate"), ("FZ-benign", "FZ-benign"), ("CrUX origins", "CrUX origins")):
+        for view in ("full", "host-only"):
+            g = [EE["runs"][s]["loso"][f"{held}|{view}"]["CatBoost"] for s in sE]
+            rws.append(f"{lab if view == 'full' else ''} & {view} & " + " & ".join(ms([x[k] for x in g]) for k in ("FPR held-out", "TPR OpenPhish", "TPR Sahingoz", "AUC")) + "\\\\")
+        rws.append("\\midrule")
+    rws = rws[:-1]
+    w("v7_loso.tex", "\\begin{tabular}{@{}llcccc@{}}\\toprule\nHeld-out legitimate source & Features & FPR held-out & TPR OpenPhish & TPR Sahingoz & ROC-AUC\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    lf = [np.mean([EE["runs"][s]["loso"][f"{h}|full"]["CatBoost"]["FPR held-out"] for s in sE]) for h in ("OpenDNS, generated paths", "Sahingoz legitimate", "FZ-benign", "CrUX origins")]
+    la = [np.mean([EE["runs"][s]["loso"][f"{h}|full"]["CatBoost"]["AUC"] for s in sE]) for h in ("OpenDNS, generated paths", "Sahingoz legitimate", "FZ-benign", "CrUX origins")]
+    NUM.update(loso_fpr_min=pct(min(lf)), loso_fpr_max=pct(max(lf)), loso_auc_min=f"{min(la):.2f}", loso_auc_max=f"{max(la):.2f}")
+    # chronological (rebuilt)
+    CH = lambda nm: [EE["runs"][s]["chronological"][nm] for s in sE]
+    qs = sorted(CH("chronological")[0]["by_quarter"]); rws = []
+    diffs = []
+    for q in qs:
+        a = np.array([c["by_quarter"][q]["CatBoost"] for c in CH("chronological")]); b = np.array([c["by_quarter"][q]["CatBoost"] for c in CH("time-mixed")])
+        av = np.array([c["by_quarter"][q]["Soft vote"] for c in CH("chronological")]); bv = np.array([c["by_quarter"][q]["Soft vote"] for c in CH("time-mixed")])
+        diffs.append(a - b); rws.append(f"{q.replace('-', ' ')} & {ms(a)} & {ms(b)} & {ms(a - b)} & {sgn((av - bv).mean())}\\\\")
+    fa = np.array([c["legit_test_fpr"]["CatBoost"] for c in CH("chronological")]); fb = np.array([c["legit_test_fpr"]["CatBoost"] for c in CH("time-mixed")])
+    fav = np.array([c["legit_test_fpr"]["Soft vote"] for c in CH("chronological")]); fbv = np.array([c["legit_test_fpr"]["Soft vote"] for c in CH("time-mixed")])
+    rws.append(f"\\midrule\nFPR, held-out legitimate & {ms(fa)} & {ms(fb)} & {ms(fa - fb)} & {sgn((fav - fbv).mean())}\\\\")
+    w("v7_chrono.tex", "\\begin{tabular}{@{}lcccc@{}}\\toprule\n & \\multicolumn{3}{c}{CatBoost} & Soft vote\\\\\\cmidrule(lr){2-4}\\cmidrule(l){5-5}\nTest quarter (TPR) & Chronological & Time-mixed & Difference & Difference\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    D_ = np.array(diffs).mean(1)
+    tq = []
+    for j in range(len(qs)):
+        dj = np.array(diffs[j]); tq.append(ctest(dj, 0.25))
+    NUM.update(ch7_a=f"{100 * abs(D_).min():.1f}", ch7_b=f"{100 * abs(D_).max():.1f}", ch7_m=f"{100 * abs(D_.mean()):.1f}", ch7_lo=f"{100 * D_.min():+.1f}", ch7_hi=f"{100 * D_.max():+.1f}", ch7_mean=f"{100 * D_.mean():+.1f}", ch7_fpr=f"{fa.mean():.3f}", ch7_fpr_mixed=f"{fb.mean():.3f}",
+               ch7_ntrain=f"{int(np.mean([c['n_train'] for c in CH('chronological')])):,}", ch7_first=pct(np.mean([c['by_quarter'][qs[0]]['CatBoost'] for c in CH('chronological')])),
+               ch7_last=pct(np.mean([c['by_quarter'][qs[-1]]['CatBoost'] for c in CH('chronological')])), ch7_auc=f"{np.mean([c['in_dist_auc'] for c in CH('chronological')]):.3f}",
+               ch7_neg=str(int((D_ < 0).sum())), ch7_q=str(len(qs)))
+    # monthly (stability check)
+    mo = sorted(EE["runs"][sE[0]]["T1"]["monthly"])
+    Mc = np.array([[EE["runs"][s]["T1"]["monthly"][m]["CatBoost"][0] / EE["runs"][s]["T1"]["monthly"][m]["CatBoost"][1] for m in mo] for s in sE]).mean(0)
+    NUM.update(mon7_min=pct(Mc.min()), mon7_max=pct(Mc.max()))
+    # learning curve (CatBoost)
+    lcn = [np.mean([EE["runs"][s]["T1"]["learning_curve"][f]["n_train"] for s in sE]) for f in ("0.1", "1.0")]
+    lcf = [np.mean([EE["runs"][s]["T1"]["learning_curve"][f]["f1"] for s in sE]) for f in ("0.1", "1.0")]
+    NUM.update(lc7_n0=f"{int(round(lcn[0])):,}", lc7_n1=f"{int(round(lcn[1])):,}", lc7_f0=f"{lcf[0]:.3f}", lc7_f1=f"{lcf[1]:.3f}", lc7_gain=f"{lcf[1] - lcf[0]:.3f}")
+    # deletion test with seed SDs + group-wise deletion
+    ks = ["1", "2", "3", "5", "10"]; rws = []
+    for k, lab in (("CatBoost / own SHAP", "CatBoost, TreeSHAP order"), ("CatBoost / random", "CatBoost, random order"),
+                   ("Soft vote / averaged SHAP", "Soft vote, averaged TreeSHAP"), ("Soft vote / random", "Soft vote, random order")):
+        rws.append(f"{lab} & " + " & ".join(ms([A['runs'][s]['faithfulness'][k][kk] for s in seedsA], 2) for kk in ks) + "\\\\")
+    w("v7_faith.tex", "\\begin{tabular}{@{}lccccc@{}}\\toprule\nModel, deletion order & $k=1$ & 2 & 3 & 5 & 10\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    gd = lambda o, k: np.array([EE["runs"][s]["T1"]["group_deletion"][o][k] for s in sE])
+    NUM.update(gd_shap1=ms(gd("TreeSHAP order", "1"), 2), gd_rand1=ms(gd("random order", "1"), 2), gd_shap2=ms(gd("TreeSHAP order", "2"), 2), gd_rand2=ms(gd("random order", "2"), 2),
+               gd_len_share=pct(np.mean([EE["runs"][s]["T1"]["group_deletion"]["top_group_share"]["Length and counts"] for s in sE])),
+               gd_host_share=pct(np.mean([EE["runs"][s]["T1"]["group_deletion"]["top_group_share"]["Host structure"] for s in sE])))
+    fr = lambda k, kk: np.array([A['runs'][s]['faithfulness'][k][kk] for s in seedsA])
+    NUM.update(f3_cat1=f"{fr('CatBoost / own SHAP', '1').mean():.3f}", f3_rnd1c=f"{fr('CatBoost / random', '1').mean():.3f}", f3_rnd1v=f"{fr('Soft vote / random', '1').mean():.3f}",
+               f3_diffmax=f"{max(abs((fr('CatBoost / random', k) - fr('Soft vote / random', k))).max() for k in ks):.3f}",
+               f3_cat3=f"{fr('CatBoost / own SHAP', '3').mean():.2f}", f3_rnd3=f"{fr('CatBoost / random', '3').mean():.2f}")
+    # TPR per learner pooled external AUC  (catboost vs transformer) unchanged; transformer convergence noted in text
+if FF:
+    sF = [s for s in SEEDS if s in FF["runs"]]
+    fv = lambda e, k, m: np.mean([FF["runs"][s][e][k][m] for s in sF])
+    rws = []
+    order = [("model only", "Model only ($100p$, CatBoost)"), ("full", "Decision equation, released trusted list"), ("full, earlier trusted list", "Decision equation, earlier trusted list"),
+             ("drop brand_in_path", "-- brand in path"), ("drop brand_in_label", "-- brand inside domain"), ("drop homoglyph", "-- look-alike characters"), ("drop close_typo", "-- close typo"),
+             ("drop brand_in_sub", "-- brand in subdomain"), ("drop same_label_other_tld", "-- different suffix"), ("drop hosting", "-- hosting platform"), ("drop shortener", "-- shortener"),
+             ("drop trusted discount", "-- trusted-domain discount"), ("weights x0.5", "All weights $\\times0.5$"), ("weights x2.0", "All weights $\\times2$"),
+             ("cap 35", "Cap 35"), ("cap 1000", "No cap"), ("kappa_T 0.2", "$\\kappa_T=0.2$"), ("kappa_T 0.75", "$\\kappa_T=0.75$")]
+    for k, lab in order:
+        rws.append(f"{lab} & {fv('in-distribution', k, 'auc'):.3f} & {fv('pooled external', k, 'auc'):.3f} & {fv('pooled external', k, 'tpr_hi'):.3f} & {fv('pooled external', k, 'fpr_hi'):.3f}\\\\")
+        if k in ("full, earlier trusted list", "drop trusted discount"): rws.append("\\midrule")
+    w("v7_rules.tex", "\\begin{tabular}{@{}lcccc@{}}\\toprule\n & In-dist. & \\multicolumn{3}{c}{Pooled external}\\\\\\cmidrule(l){3-5}\nVariant & AUC & AUC & TPR$_{R>60}$ & FPR$_{R>60}$\\\\\\midrule\n" + "\n".join(rws) + "\n\\bottomrule\n\\end{tabular}")
+    NUM.update(r7_in_model=f"{fv('in-distribution', 'model only', 'auc'):.3f}", r7_in_eq=f"{fv('in-distribution', 'full', 'auc'):.3f}",
+               r7_ex_model=f"{fv('pooled external', 'model only', 'auc'):.3f}", r7_ex_eq=f"{fv('pooled external', 'full', 'auc'):.3f}",
+               r7_ex_path=f"{fv('pooled external', 'drop brand_in_path', 'auc'):.3f}", r7_ex_x2=f"{fv('pooled external', 'weights x2.0', 'auc'):.3f}",
+               r7_in_x2=f"{fv('in-distribution', 'weights x2.0', 'auc'):.3f}",
+               r7_maxdev=f"{max(abs(fv('in-distribution', k, 'auc') - fv('in-distribution', 'full', 'auc')) for k, _ in order[1:]):.3f}",
+               r7_trusted_legit=pct(np.mean([FF['runs'][s]['in-distribution']['trusted_share']['brand'][1] for s in sF]), 2))
+    def esc(t): return t.replace("_", "\\_").replace("%", "\\%").replace("&", "\\&")
+    rr = []
+    for e in FF["worked_examples"]:
+        band = "low" if e["R"] <= 30 else "medium" if e["R"] <= 60 else "high" if e["R"] <= 80 else "critical"
+        sig = "; ".join(esc(s.rstrip(".")) for s in e["signals"]) or "none"
+        top = ", ".join(f"\\tx{{{esc(n)}}}~(+{v:.2f})" for n, v in e["top_shap"][:3]) or "none above 0.25"
+        rr.append(f"{{\\footnotesize\\nolinkurl{{{e['url'].split('://', 1)[1]}}}}} & {e['p']:.3f} & {e['evidence']} & {e['kappa']:.2f} & {e['R']} ({band}) & {sig} & {top}\\\\")
+    w("v7_examples.tex", "\\begin{tabular}{@{}>{\\raggedright}p{3.4cm}cccp{1.5cm}>{\\raggedright}p{5.4cm}>{\\raggedright\\arraybackslash}p{4.4cm}@{}}\\toprule\nInput & $p$ & Evid. & $\\kappa$ & $R$ & Rule evidence & Largest learned contributions\\\\\\midrule\n" + "\n".join(rr) + "\n\\bottomrule\n\\end{tabular}")
+import re as _re2
+for k_ in list(NUM):
+    if k_ != "tc_p" and _re2.search(r"(^p_|_p$)", k_) and isinstance(NUM[k_], str) and not NUM[k_].startswith(("$<$", "$=$")): NUM[k_] = "$=$" + NUM[k_]
+json.dump(NUM, open(OUT / "numbers.json", "w"), indent=1)
+print(len(NUM), "numbers (v7)")

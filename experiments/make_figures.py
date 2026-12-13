@@ -13,7 +13,7 @@ plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.righ
                      "axes.titlesize": 8, "legend.fontsize": 7, "axes.labelsize": 8})
 BLUE, GREY, DARK, BROWN, GREEN = "#1f6fc5", "#9a9a9a", "#4a4a4a", "#7a4a1e", "#2e7d32"
 J = lambda f: json.load(open(RES / f))
-A = J("rev_A.json"); B = J("rev_B.json"); D = J("rev_D.json"); P = J("results.json"); X = J("results_extra.json")
+A = J("rev_A.json"); B = J("rev_B.json"); EE = J("rev_E.json"); D = J("rev_D.json"); P = J("results.json"); X = J("results_extra.json")
 SEEDS = [str(s) for s in range(42, 52)]
 
 # ---- Fig. ROC (seed 42)
@@ -51,14 +51,14 @@ ax.plot([0, 1], [0, 1], color="#bbbbbb", lw=0.8, ls="--")
 ax.plot([r["mean_p"] for r in rel], [r["frac"] for r in rel], "o-", color=BLUE, ms=3, lw=1.2)
 for r in rel: ax.annotate(f"{r['n']}", (r["mean_p"], r["frac"]), textcoords="offset points", xytext=(4, -9), fontsize=5.5, color="#555")
 ax.set_xlabel("Mean predicted probability"); ax.set_ylabel("Observed phishing fraction"); ax.set_title("(a) Reliability, CatBoost, seed 42")
-ax = axs[1]; frs = ["0.1", "0.25", "0.5", "1.0"]
-n = [np.mean([X["runs"][s]["learning_curve"][f]["n_train"] for s in SEEDS]) for f in frs]
-m = [np.mean([X["runs"][s]["learning_curve"][f]["f1"] for s in SEEDS]) for f in frs]
-sd = [np.std([X["runs"][s]["learning_curve"][f]["f1"] for s in SEEDS], ddof=1) for f in frs]
+ax = axs[1]; frs = ["0.1", "0.25", "0.5", "1.0"]; sE = [s for s in SEEDS if s in EE["runs"]]
+n = [np.mean([EE["runs"][s]["T1"]["learning_curve"][f]["n_train"] for s in sE]) for f in frs]
+m = [np.mean([EE["runs"][s]["T1"]["learning_curve"][f]["f1"] for s in sE]) for f in frs]
+sd = [np.std([EE["runs"][s]["T1"]["learning_curve"][f]["f1"] for s in sE], ddof=1) for f in frs]
 ax.errorbar(n, m, yerr=sd, fmt="o-", color=BLUE, ms=3, lw=1.2, capsize=2)
 ax.set_xscale("log"); ax.set_xticks(n); ax.set_xticklabels([f"{int(round(v)):,}" for v in n], fontsize=6)
 ax.minorticks_off(); ax.set_xlabel("Training URLs (domain-grouped subsample)"); ax.set_ylabel("Test F1 (mean ± SD, ten seeds)")
-ax.set_title("(b) Learning curve, soft vote")
+ax.set_title("(b) Learning curve, CatBoost")
 ax = axs[2]; c = A["runs"]["42"]["curves"]
 ax.plot(c["CatBoost"]["train"], color=BLUE, lw=1.0, label="CatBoost train"); ax.plot(c["CatBoost"]["val"], color=BLUE, lw=1.0, ls="--", label="CatBoost val.")
 ax.plot(c["XGBoost"]["train"], color=GREY, lw=1.0, label="XGBoost train"); ax.plot(c["XGBoost"]["val"], color=GREY, lw=1.0, ls="--", label="XGBoost val.")
@@ -78,10 +78,10 @@ fig.tight_layout(); fig.savefig(OUT / "fig5.png"); plt.close(fig)
 
 # ---- Fig. detection by month of first appearance in OpenPhish (T1 and T3)
 fig, ax = plt.subplots(figsize=(3.45, 2.3))
-months = sorted(B["runs"]["T1_42"]["monthly"])
+sE = [s for s in SEEDS if s in EE["runs"]]; months = sorted(EE["runs"][sE[0]]["T1"]["monthly"])
 for cfg, col, nm in (("T1", BLUE, "T1 (path-neutral)"), ("T3", BROWN, "T3 (real vs. real)")):
-    vals = np.array([[B["runs"][f"{cfg}_{s}"]["monthly"][m]["k"] / B["runs"][f"{cfg}_{s}"]["monthly"][m]["n"] for m in months] for s in SEEDS if f"{cfg}_{s}" in B["runs"]])
-    mu, sdv = vals.mean(0), vals.std(0, ddof=1) if len(vals) > 1 else np.zeros(len(months))
+    vals = np.array([[EE["runs"][s][cfg]["monthly"][m]["CatBoost"][0] / EE["runs"][s][cfg]["monthly"][m]["CatBoost"][1] for m in months] for s in sE])
+    mu, sdv = vals.mean(0), vals.std(0, ddof=1)
     x = np.arange(len(months)); ax.plot(x, mu, color=col, lw=1.2, label=nm); ax.fill_between(x, mu - sdv, mu + sdv, color=col, alpha=0.18, lw=0)
 snap = months.index("2025-12"); ax.axvline(snap, color="#666", lw=0.7, ls="--"); ax.text(snap + 0.3, 0.70, "training\nsnapshot", fontsize=5.5, color="#444")
 ax.set_xticks(range(0, len(months), 3)); ax.set_xticklabels([months[i] for i in range(0, len(months), 3)], rotation=45, fontsize=5.5)
